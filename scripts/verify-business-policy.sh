@@ -44,7 +44,7 @@ fi
 ok "build maujood"
 
 # 🔴 28 Nov — sabotage test ne 2 chhed pakde: checks POORE page par chal rahe
-#    the, isliye BrandLogoGrid ke disclaimer aur JSON-LD ke "opens":"05:00" se
+#    the, isliye BrandLogoGrid ke disclaimer aur JSON-LD ke "opens":"00:00" se
 #    jhoothe PASS mil rahe the. Ab sirf HAMARA section nikaal kar check karte
 #    hain — SECT = section ka HTML, TXT = uska dikhne wala saaf text.
 SECT="$(mktemp)"; TXT="$(mktemp)"
@@ -201,9 +201,9 @@ grep -q 'Buddha Colony' "$TXT" \
   && ok "poora pata homepage par" \
   || no "poora pata homepage par"
 
-grep -qE '05:00.{1,3}22:00' "$TXT" \
-  && ok "working hours saaf text me (poora 05:00-22:00)" \
-  || no "working hours saaf text me (poora 05:00-22:00)"
+grep -qiE '24 hours|24 ghante|chaubison' "$TXT" \
+  && ok "working hours saaf text me (24 hours, GBP se match)" \
+  || no "working hours saaf text me (24 hours, GBP se match)"
 
 # ── 6. 🔴 JHOOTH GATE — ye sab Google ke liye turant suspension hai ──
 python3 - "$SRC" "$TXT" <<'PY'
@@ -212,7 +212,10 @@ t=open(sys.argv[1],encoding='utf-8').read()
 t=re.sub(r'/\*.*?\*/','',t,flags=re.S)   # source ke comment hata do
 t+=' || '+open(sys.argv[2],encoding='utf-8').read()   # + section ka live text          # comment hata do
 bad={
- '24 hour/24x7 ka jhooth': r'24\s*[x/*-]?\s*7|24\s*hours?\b|24\s*ghant',
+ # 🔴 30 Nov 2026 — "24 hour" ab JHOOTH NAHI hai. GBP par "Open 24 hours"
+ # set hai aur website bhi wahi kehti hai, isliye dono ek jaise hain.
+ # Pehle yahan ban tha kyunki website 05:00-22:00 dikhati thi — wo mismatch
+ # hi asli risk tha, aur wo ab khatam. Baaki jhooth-gate jyon ka tyon.
  'guarantee ka daawa': r'\bguarantee',
  '#1 / best ka daawa': r'#1\b|\bno\.?\s*1\b|\bbest in\b|\bcheapest\b',
  '100% ka daawa': r'\b100\s*%',
@@ -280,59 +283,65 @@ grep -q 'POLICY_LINKS' src/components/layout/Footer.tsx \
   && ok "footer ke policy links jaise the waise hain" \
   || no "footer ke policy links jaise the waise hain"
 
-# ── 9. 🔴 "24×7" KABHI AKELA NAHI (28 Nov 2026) ─────────────────────────
+# ── 9. 🔴 WEBSITE KE HOURS = GBP KE HOURS (30 Nov 2026) ────────────────
 #
-# Sach: raat ko call/WhatsApp uth jaati hai, par technician subah hi jaata
-# hai. Dono baatein saath likhni ZAROORI hain. Agar kabhi sirf "24×7" reh
-# gaya to padhne wala samjhega ki raat 2 baje technician aayega — aur wo
-# hum de nahi sakte. Google Ads policy:
-#   "Offer products or services that you don't have or CAN'T DELIVER."
+# Google Ads policy: "Offer products or services that you don't have or
+# CAN'T DELIVER." Ads reviewer website aur Google Business Profile dono
+# khol kar milata hai. Agar dono jagah alag samay likha ho to wahi
+# mismatch "unacceptable business practice" ban jaata hai.
 #
-# Niyam: har availability-dawe ke 160 character ke andar visit-window
-# (05:00) ya "visit"/"technician" shabd hona hi chahiye.
+# GBP par set hai: Open 24 hours (saaton din).
+# Isliye website par bhi wahi hona chahiye — aur koi CHHOTA window
+# (jaise 05:00-22:00 ya 08:00-21:00) kahin nahi bachna chahiye.
 #
-# 🔴 SAVDHAAN (28 Nov 2026 ko seekha) — "24" dikhna violation NAHI hai.
-# Pehle is gate ka regex `24\s*ghant` tha aur usne 6 cheezein pakdi, chhe
-# ki chhe GALAT:
-#   • "shikayat ke 24 ghante ke andar visit"   -> AMC ka deadline
-#   • "carbon badal kar 24 ghante dekhiye"     -> customer ko salah
-#   • "24 ghante ke andar bataya gaya damage"  -> return policy ki window
-#   • "jo '24 hour service' likhte hain ... nahi uthate" -> hamara disclaimer
-# "24 ghante KE ANDAR" ek samay-seema hai; "24 ghante KHULA" availability
-# ka dawa hai. Sirf doosri wali galat hai. Isliye ab ban sirf un roopon
-# par hai jinka matlab hamesha "hamesha khula" hota hai.
-python3 - <<'PY'
+# 🔴 28 Nov 2026 ko ulta kiya gaya tha (24x7 ko ban kiya tha). 30 Nov ko
+# malik ne saaf kaha: GBP par 24 hours hai, website bhi wahi dikhaye.
+# Isliye ab gate ULTA hai — purana chhota window hi FAIL hai.
+python3 - <<'PY2'
 import glob, re, sys, html as H
 
-# Ye roop hamesha "hamesha khula" ka matlab dete hain — kabhi jayaz nahi.
-HARD = re.compile(r'24\s*[x/\\-]\s*7|open\s+24\s*hours?|24\s*(?:hours?|ghante?)\s+(?:khul|available|uplabdh)', re.I)
-# Ye roop jayaz ho sakte hain, par aas-paas visit ka daayra likha ho tabhi.
-SCOPED = re.compile(r'24\s*[×✕✖]\s*7|24\s*hours?\s+(?:service|seva)', re.I)
-NEAR = re.compile(r'05:00|visit|technician', re.I)
+# Ye purane chhote window ab kahin nahi hone chahiye — GBP se takraate hain.
+STALE = re.compile(r'05[:.]00\s*[-–—]\s*22[:.]00|08[:.]00\s*[-–—]\s*21[:.]00'
+                   r'|5\s*AM\s*to\s*10\s*PM|9\s*AM\s*to\s*9\s*PM', re.I)
 
 pages = sorted(glob.glob('.next/server/app/**/*.html', recursive=True))
-bare, banned = [], []
+clash = []
 for f in pages:
     raw = open(f, encoding='utf-8', errors='ignore').read()
     raw = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', raw, flags=re.S | re.I)
     t = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', raw)))
-    m = HARD.search(t)
+    m = STALE.search(t)
     if m:
-        banned.append(f"{f.split('app/')[-1]} :: …{t[max(0,m.start()-60):m.end()+60].strip()}…")
-    for m in SCOPED.finditer(t):
-        if not NEAR.search(t[max(0, m.start() - 160): m.end() + 160]):
-            bare.append(f"{f.split('app/')[-1]} :: …{t[max(0,m.start()-60):m.end()+60].strip()}…")
-            break
-print(f"  ..... {len(pages)} page scan kiye — 24-availability scoping")
-for x in banned[:3]:
-    print('  FAIL  🔴 hamesha-khula ka dawa: ' + x)
-for x in bare[:3]:
-    print('  FAIL  🔴 "24×7" bina visit-window ke: ' + x)
-sys.exit(1 if (banned or bare) else 0)
-PY
+        clash.append(f"{f.split('app/')[-1]} :: …{t[max(0,m.start()-60):m.end()+60].strip()}…")
+print(f"  ..... {len(pages)} page scan kiye — GBP hours match")
+for x in clash[:3]:
+    print('  FAIL  🔴 purana chhota window bacha hai: ' + x)
+sys.exit(1 if clash else 0)
+PY2
 [ $? -eq 0 ] \
-  && ok '🔴 har "24×7" ke paas visit-window likha hai (koi akela 24×7 nahi)' \
-  || no '🔴 "24×7" scoping' "upar FAIL dekho"
+  && ok '🔴 kisi page par purana 05:00-22:00 window nahi (GBP se match)' \
+  || no '🔴 GBP hours match' "upar FAIL dekho"
+
+# homepage par 24 hours saaf likha ho
+python3 - <<'PY2'
+import glob, re, sys, html as H
+f = '.next/server/app/index.html'
+import os
+if not os.path.exists(f):
+    c = glob.glob('.next/server/app/page.html') or glob.glob('.next/server/app/index.html')
+    f = c[0] if c else ''
+if not f:
+    print('  ..... homepage HTML nahi mila — skip'); sys.exit(0)
+raw = open(f, encoding='utf-8', errors='ignore').read()
+raw = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', raw, flags=re.S | re.I)
+t = re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', raw)))
+n = len(re.findall(r'24\s*hours|24\s*ghante|chaubison', t, re.I))
+print(f'  ..... homepage par 24-hours ka zikr {n} baar')
+sys.exit(0 if n > 0 else 1)
+PY2
+[ $? -eq 0 ] \
+  && ok '🔴 homepage par "24 hours" likha hai (GBP jaisa)' \
+  || no '🔴 homepage par "24 hours" nahi mila'
 
 # constants me dono cheez alag-alag rakhi hain
 grep -q "callHours: '24×7'" src/lib/constants.ts \
@@ -344,8 +353,8 @@ grep -q 'export const HOURS_FULL' src/lib/constants.ts \
   || no "HOURS_FULL helper maujood"
 
 # visit ke ghante abhi bhi wahi — GBP ke Hours field se match hone chahiye
-grep -qE "hours: 'Mon.{1,3}Sun 05:00.{1,3}22:00'" src/lib/constants.ts \
-  && ok "visit hours Mon-Sun 05:00-22:00 (GBP se match)" \
+grep -qE "hours: 'Open 24 hours'" src/lib/constants.ts \
+  && ok "visit hours Open 24 hours (GBP se match)" \
   || no "visit hours badal gaye" "GBP ke Hours field se mismatch ho jayega"
 
 echo

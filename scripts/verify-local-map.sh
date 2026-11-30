@@ -89,7 +89,7 @@ h=open('.next/server/app/index.html',encoding='utf-8',errors='ignore').read()
 t=re.sub(r'<iframe.*?</iframe>','',h,flags=re.S|re.I)
 t=re.sub(r'<iframe[^>]*/?>','',t,flags=re.I)
 need=[('address',r'Sai Gali'),('locality',r'Buddha Colony'),('pincode',r'800001'),
-      ('phone1',r'8969821440'),('phone2',r'9661288308'),('hours',r'05:00')]
+      ('phone1',r'8969821440'),('phone2',r'9661288308'),('hours',r'24 [Hh]ours')]
 bad=[n for n,p in need if not re.search(p,t,re.I)]
 print('  PASS  🔴 NAP iframe ke BAHAR text me hai' if not bad
       else '  FAIL  🔴 NAP text me nahi: '+', '.join(bad))
@@ -97,11 +97,11 @@ sys.exit(1 if bad else 0)
 PY
 if [ $? -eq 0 ]; then PASS=$((PASS+1)); else FAIL=$((FAIL+1)); fi
 
-# ── 6. 🔴 competitor wala "24 Hours" jhooth na ho ──
-LIE=$(cnt "$HTML" '24\s*Hours')
-[ "$LIE" -eq 0 ] \
-  && ok "🔴 '24 Hours' ka jhooth homepage par NAHI" \
-  || no "🔴 '24 Hours' mil gaya" "$LIE baar — GBP par bhi 05:00-22:00 hona chahiye"
+# ── 6. 🔴 hours GBP se match karte hon (GBP = Open 24 hours) ──
+H24=$(cnt "$HTML" '24\s*hours|24\s*ghante|chaubison')
+[ "$H24" -gt 0 ] \
+  && ok "🔴 hours GBP se match (24 hours homepage par)" \
+  || no "🔴 hours GBP se match nahi" "24 hours homepage par nahi mila"
 
 # ── 7. hardcode na ho — constants se aaye ──
 HARD=$(cnt "$SRC" "'8969821440'|'9661288308'|'Buddha Colony'|'800001'")

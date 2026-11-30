@@ -94,7 +94,7 @@ const FAQS = [
   { q: 'Patna ke liye 75 GPD ya 100 GPD membrane?',
     a: 'Under 500 ppm a 75 GPD membrane is fine. Above 500 ppm — Kankarbagh, Anisabad, Danapur, Khajpura — go for 100 GPD. It costs ₹400 to ₹600 more but lasts noticeably longer on hard water and keeps flow rate usable.' },
   { q: 'Kya aap Sunday ko bhi service karte hain?',
-    a: 'Yes, all seven days from 5 AM to 10 PM including Sundays and most holidays. Weekend slots fill up fast, so call 8969821440 in the morning if you need a same-day visit.' },
+    a: 'Yes, all seven days, 24 hours, including Sundays and most holidays. Weekend slots fill up fast, so call 8969821440 in the morning if you need a same-day visit.' },
   { q: 'Commercial RO plant ka service karte hain?',
     a: 'Yes — 250 LPH upwards for shops, schools, hotels, offices and clinics across Patna. Site survey is free. Commercial units need a different service cycle from domestic ones because of continuous duty.' },
   { q: 'Purane RO ko repair karana theek hai ya naya lena chahiye?',

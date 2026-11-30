@@ -142,7 +142,7 @@ export default function LocalMapSection() {
                   {/* 28 Nov 2026 — "Open" ab saaf batata hai ki visit kab hoti
                       hai aur call kab uthti hai. Ye NAP block hai, isliye yahan
                       ki baat GBP se hu-ba-hu milni chahiye. */}
-                  <dt className="font-semibold text-navy-700">Open</dt>
+                  <dt className="font-semibold text-navy-700">Hours</dt>
                   <dd className="mt-1 text-navy-600">{HOURS_FULL}</dd>
               </div>
 
