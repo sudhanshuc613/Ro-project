@@ -75,38 +75,8 @@ export const CONTACT = {
   showStreetAddress: true,
   /** Buddha Colony, Patna. */
   geo: { lat: 25.6093, lng: 85.1376 },
-  /**
-   * 🔴 TECHNICIAN VISIT ke ghante. Ye wahi hona chahiye jo Google Business
-   * Profile ke "Hours" field me likha hai. GBP ka Hours field service ke
-   * ghante maangta hai, phone uthne ke nahi.
-   */
-  hours: 'Open 24 hours',
-  /**
-   * 🔴 30 Nov 2026 — phone ke liye alag label, par samay wahi 24 ghante.
-   *
-   * `CONTACT.hours` = 'Open 24 hours' (GBP ke Hours field jaisa hi).
-   * `callHours` = '24×7' sirf phone/WhatsApp ke liye chhota label hai.
-   * Dono ek hi sach kehte hain, isliye Ads reviewer ko website aur Google
-   * Business Profile me koi fark nahi milega.
-   */
-  callHours: '24×7',
+  hours: 'Mon–Sun 08:00–21:00',
 } as const;
-
-/**
- * 🔴 Hours dikhane ka EKLAUTA sahi tareeka.
- *
- * 30 Nov 2026 — GBP par "Open 24 hours" set hai, isliye website par bhi
- * wahi. Pehle yahan 05:00–22:00 ka chhota window tha jo GBP se takraata
- * tha; wo hata diya gaya. Ab website aur GBP bilkul ek jaise hain.
- */
-export const HOURS_FULL =
-  `${CONTACT.hours} · Call & WhatsApp ${CONTACT.callHours}` as const;
-
-/**
- * Chhoti jagah ke liye (footer, widget) — matlab wahi, shabd kam.
- */
-export const HOURS_SHORT =
-  `${CONTACT.hours} · All 7 days` as const;
 
 /**
  * Google Business Profile ke ASLI numbers.
@@ -421,9 +391,7 @@ export const ISSUE_CATEGORIES = [
   { value: 'OTHER',      label: 'Other issue' },
 ] as const;
 
-/* 30 Nov 2026 — service 24 ghante hai (GBP ke jaisa), isliye slot poore
-   din ke rakhe gaye hain. */
-export const TIME_SLOTS = ['00:00–04:00', '04:00–08:00', '08:00–12:00', '12:00–16:00', '16:00–20:00', '20:00–24:00'] as const;
+export const TIME_SLOTS = ['09:00–12:00', '12:00–15:00', '15:00–18:00', '18:00–21:00'] as const;
 
 export const ORDER_STATUS_FLOW = [
   'PENDING', 'CONFIRMED', 'PACKED', 'SHIPPED', 'OUT_FOR_DELIVERY', 'DELIVERED',

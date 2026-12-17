@@ -50,7 +50,9 @@ import { ogImage } from '@/lib/seo/og-image';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'RO Service Patna @8969821440 — Rates & TDS',
+  /* 🔴 FAQ page ka naam ab FAQ se shuru hota hai. Pehle title "RO Service
+     Patna ..." se shuru hota tha — head term family me ek aur daavedaar. */
+  title: 'RO Service Patna FAQ — Rate, TDS aur Warranty',
   description:
     `Straight answers on RO service in Patna: visit charge ₹${SERVICE.visitCharge}, membrane ₹1,100–₹2,400, area-wise TDS from 200 to 1,250 ppm, real filter intervals. Call ${CONTACT.primaryPhone}.`,
   keywords: [
@@ -117,8 +119,9 @@ export default async function AnswerHubPage() {
 
         <section className="bg-navy-gradient py-12 text-white md:py-14">
           <div className="container mx-auto max-w-4xl px-4">
+            {/* 🔴 H1 me "FAQ" aage kiya — intent saaf, head term se alag. */}
             <h1 className="font-display text-3xl font-extrabold leading-tight md:text-4xl">
-              RO Service Patna — Har Sawaal ka Seedha Jawab
+              RO Service Patna FAQ — Har Sawaal ka Seedha Jawab
             </h1>
             <p className="mt-3 text-lg text-aqua-200">
               Har sawaal ka jawab ek line me, asli number ke saath. Ghumaya nahi.

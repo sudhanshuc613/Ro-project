@@ -147,5 +147,5 @@ export function patnaBounds(): {
  */
 export function nearMeSentence(hit: AreaHit): string {
   const a = hit.area;
-  return `${a.name} me RO service near me ka matlab ${a.responseMin} minute response, pincode ${a.pincodes[0]}, TDS ${a.tdsRange}.`;
+  return `${a.name} me aapke sabse paas service ka matlab ${a.responseMin} minute response, pincode ${a.pincodes[0]}, TDS ${a.tdsRange}.`;
 }

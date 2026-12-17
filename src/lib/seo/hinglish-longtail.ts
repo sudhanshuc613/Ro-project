@@ -61,10 +61,10 @@ export type HinglishBlock = {
 export const HINGLISH_LONGTAIL: Readonly<Record<string, HinglishBlock>> = {
   /* ── /ro-service-in-patna ─────────────────────────────────────────────── */
   'ro-service-in-patna': {
-    phrase: 'ro service wala near me',
-    heading: 'RO Service Wala Near Me — Patna Me Sahi Wala Kaise Chune',
+    phrase: 'ro service wala patna',
+    heading: 'RO Service Wala Patna — Sahi Wala Kaise Chune',
     body:
-      'Patna me "RO service wala near me" search karne par jo sabse upar aata hai wo aksar aggregator hota hai — wo aapki call lead ke roop me bech deta hai, aur jo technician aata hai use aapka pata pehli baar us din pata chalta hai. Hum khud ke technician bhejte hain, Buddha Colony ke apne workshop se, aur bill hamare naam se banta hai.',
+      'Patna me "RO service wala" search karne par jo sabse upar aata hai wo aksar aggregator hota hai — wo aapki call lead ke roop me bech deta hai, aur jo technician aata hai use aapka pata pehli baar us din pata chalta hai. Hum khud ke technician bhejte hain, Buddha Colony ke apne workshop se, aur bill hamare naam se banta hai.',
     points: [
       'Call par hi technician ka naam aur number milta hai — koi call centre ke beech me nahi.',
       'Visit charge ₹200, pehle hi bola jaata hai. Part lagwana zaroori nahi, mana kar sakte hain.',
@@ -75,8 +75,8 @@ export const HINGLISH_LONGTAIL: Readonly<Record<string, HinglishBlock>> = {
 
   /* ── /ro-repair-patna ─────────────────────────────────────────────────── */
   'ro-repair-patna': {
-    phrase: 'ro mistri near me',
-    heading: 'RO Mistri Near Me — Patna Me Achhe Mistri Ki Pehchaan',
+    phrase: 'ro mistri patna',
+    heading: 'RO Mistri Patna — Achhe Mistri Ki Pehchaan',
     body:
       'RO mistri dhoondhte waqt sabse badi galti ye hai ki log sirf "kitna lagega" poochhte hain. Sahi sawaal hai "kya kharab hai aur aapne kaise pata kiya". Achha mistri TDS meter nikaalta hai, input aur output dono naapta hai, aur tabhi part badalne ki baat karta hai.',
     points: [
@@ -94,7 +94,7 @@ export const HINGLISH_LONGTAIL: Readonly<Record<string, HinglishBlock>> = {
     body:
       'Brand ka toll-free number aksar ek national call centre par jaata hai: complaint number milta hai, phir 24–72 ghante ka intezaar. Hamara number seedha Patna ke workshop par bajta hai. Warranty wali machine ho to hum khud brand centre tak bhejne me madad karte hain — tab aapko part ka paisa nahi dena chahiye.',
     points: [
-      'Number 8969821440 — 24 ghante, saaton din. Busy ho to WhatsApp kar dijiye.',
+      'Number 8969821440 — 08:00 se 21:00, saaton din. Busy ho to WhatsApp kar dijiye.',
       'Shikayat ke baad aam taur par 90 minute me technician, Patna ke andar.',
       'Machine warranty me hai ya nahi — model aur kharidne ki date batayiye, hum check kar denge.',
       'Agar warranty me hai to hum repair ke paise nahi lete; seedha brand centre ka rasta batate hain.',
@@ -146,7 +146,7 @@ export const HINGLISH_LONGTAIL: Readonly<Record<string, HinglishBlock>> = {
     body:
       'Buddha Colony me Sai Gali, B-62 ke saamne — yahi hamara workshop aur counter hai. Service ke liye yahan aana zaroori nahi, hum ghar aate hain; lekin naya purifier, membrane ya spare part khud dekh kar lena ho to aa sakte hain. Brand ka official centre alag hota hai — machine warranty me ho to hum wahin bhejte hain, apna kaam nahi thopte.',
     points: [
-      'Pata: Sai Gali, Opposite B-62, Buddha Colony, Patna 800001 — 24 ghante, saaton din.',
+      'Pata: Sai Gali, Opposite B-62, Buddha Colony, Patna 800001 — 08:00 se 21:00, saaton din.',
       'Counter par membrane, SMPS, pump aur filter stock me rehta hai — turant mil jaata hai.',
       'Aane se pehle call kar lijiye 8969821440, taaki aapka part nikaal kar rakh dein.',
       'Warranty wali machine ke liye hum khud brand centre ka rasta batate hain — charge nahi lete.',

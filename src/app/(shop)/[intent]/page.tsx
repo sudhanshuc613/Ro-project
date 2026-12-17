@@ -292,9 +292,19 @@ export default async function ServiceIntentPage({ params }: { params: { intent: 
           serviceType: intent.serviceType,
           name: intent.h1,
           description: intent.description,
+          /* 🔴 ENTITY REFERENCE (deep audit, 17 Dec). Pehle yahan bina @id ka
+             ek alag LocalBusiness node banta tha, alag naam ke saath. 150-page
+             crawl me isi wajah se 4 alag business NAAM mile:
+                 127×  Aqua Perl RO Service Patna   ← asli entity
+                  83×  Aqua Perl                    ← bina @id ka stub
+                  53×  Aqua Perl RO Service Centre  ← bina @id ka stub
+             Google JSON-LD nodes ko @id se jodta hai. Bina @id ke stub ek
+             naya, adhoora business ban jaata hai. Ab wahi @id aur wahi naam
+             hai, isliye sab ek hi entity me mil jaate hain. */
           provider: {
             '@type': 'LocalBusiness',
-            name: BRAND.legalName,
+            '@id': `${BRAND.url}/#localbusiness`,
+            name: `${BRAND.name} RO Service Patna`,
             telephone: `+91${CONTACT.primaryPhone}`,
             url: BRAND.url,
           },

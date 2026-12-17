@@ -332,7 +332,7 @@ export const CARE_FAQS: { q: string; a: string }[] = [
       'Kaam shuru karne se pehle poora rate batate hain; aap mana kar dein to sirf visit charge lagta hai, aur kuch nahi.',
   },
   {
-    q: 'RO service near me contact number kaise dhoondhein jo sach me local ho?',
+    q: 'Patna me RO service ka contact number kaise dhoondhein jo sach me local ho?',
     a:
       'Teen cheez check kijiye. Ek — number par call karke poochiye ki unka office kis mohalle me hai; national call ' +
       'centre area ka naam nahi bata paayega. Do — Google par unka address dekhiye, pin Patna me hona chahiye. ' +

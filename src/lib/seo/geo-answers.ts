@@ -139,7 +139,8 @@ export function qaPageSchema(a: GeoAnswer) {
       acceptedAnswer: {
         '@type': 'Answer',
         text: `${a.short} ${a.long}`,
-        author: { '@type': 'Organization', name: BRAND.legalName, url: BRAND.url },
+        /* 🔴 wahi ek @id — alag author entity nahi banti */
+        author: { '@type': 'Organization', '@id': `${BRAND.url}/#organization`, name: BRAND.name, url: BRAND.url },
       },
     },
   };

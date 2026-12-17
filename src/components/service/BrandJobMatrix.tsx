@@ -90,8 +90,8 @@ export default function BrandJobMatrix({ brand }: { brand: BrandServiceContent }
       label: 'AMC plans aur rate →',
     },
     {
-      h: `${short} service ${city} — aur ${short} RO service near me`,
-      p: `Log dono tarah se dhoondhte hain — kabhi "${short} service ${city}" likh kar, kabhi "${short} RO service near me". Dono ka jawab ek hi hai: ${CONTACT.primaryPhone}. Hum poore ${city} me jaate hain, Buddha Colony se. Area ka naam bata dijiye, pahunchne ka time wahi se tay hota hai.`,
+      h: `${short} service ${city} — aur ${short} RO repair ${city}`,
+      p: `Log dono tarah se dhoondhte hain — kabhi "${short} service ${city}" likh kar, kabhi "${short} RO repair ${city}". Dono ka jawab ek hi hai: ${CONTACT.primaryPhone}. Hum poore ${city} me jaate hain, Buddha Colony se. Area ka naam bata dijiye, pahunchne ka time wahi se tay hota hai.`,
       href: '/service-patna',
       label: 'Apna area chuno →',
     },

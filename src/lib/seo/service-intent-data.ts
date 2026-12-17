@@ -173,7 +173,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     keywords: [
       'ro installation patna', 'ro installation charges patna',
       'water purifier installation patna', 'ro fitting patna',
-      'new ro installation near me', 'ro installation cost',
+      'new ro installation patna', 'ro installation cost',
       'water purifier fitting charge patna',
     ],
     lede: `₹500 fitting charge · same-day · pressure tested before we leave`,
@@ -238,9 +238,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: 399,
     priceTo: 2500,
     nearMe: {
-      heading: "RO Installation Near Me — Patna Me Kiske Paas Jaana Chahiye",
+      heading: "RO Installation Patna — Kiske Paas Jaana Chahiye",
       body:
-        "\"RO installation near me\" dhoondne ka asli matlab hota hai — aisa banda jo aaj aa jaye aur dobara na bulana pade. Patna me installation ka kaam deewar, paani ka point aur drain ki jagah par tay hota hai, isliye paas ka hona sach me farak daalta hai.",
+        "Patna me RO installation dhoondne ka asli matlab hota hai — aisa banda jo aaj aa jaye aur dobara na bulana pade. Patna me installation ka kaam deewar, paani ka point aur drain ki jagah par tay hota hai, isliye paas ka hona sach me farak daalta hai.",
       points: [
         "Paas wala technician matlab usi din installation, agle hafte nahi",
         "Deewar drill, inlet tap aur drain line — teeno ek hi visit me",
@@ -346,9 +346,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: 1499,
     priceTo: 6500,
     nearMe: {
-      heading: "RO AMC Near Me — Patna Me AMC Lene Se Pehle Kya Dekhein",
+      heading: "RO AMC Patna — Lene Se Pehle Kya Dekhein",
       body:
-        "\"RO AMC near me\" search karne wale ko asal me ek bharosa chahiye — ki saal bhar koi uthayega aur aayega. AMC door wali company se lene ka matlab hai har service par intezaar. Patna me hamari team isi shahar me rehti hai.",
+        "Patna me RO AMC dhoondne wale ko asal me ek bharosa chahiye — ki saal bhar koi uthayega aur aayega. AMC door wali company se lene ka matlab hai har service par intezaar. Patna me hamari team isi shahar me rehti hai.",
       points: [
         "AMC me filter badalne ka din pehle se tay hota hai, yaad dilana nahi padta",
         "AMC wale ghar par visit charge nahi lagta",
@@ -409,9 +409,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     h1: 'RO Repair in Patna',
     description: `RO repair in Patna at ₹${V} visit including diagnosis and TDS test. Same-day visit, 30-day warranty, all brands. Call 8969821440.`,
     keywords: [
-      'ro repair patna', 'ro repair near me patna', 'water purifier repair patna',
+      'ro repair patna', 'ro repair in patna', 'water purifier repair patna',
       'ro not working patna', 'ro mechanic patna', 'ro technician patna',
-      'ro service centre patna', 'water purifier mechanic near me',
+      'ro service centre patna', 'water purifier mechanic patna',
     ],
     lede: `₹${V} visit including diagnosis and TDS test · quote before any work`,
     intro: [
@@ -475,9 +475,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: V,
     priceTo: 2400,
     nearMe: {
-      heading: "RO Repair Near Me — Patna Me Sach Me Kaun Paas Hai",
+      heading: "RO Repair Patna — Sach Me Kaun Paas Hai",
       body:
-        "\"RO repair near me\" tab search hota hai jab paani band ho chuka hota hai. Us waqt sabse badi cheez hai pahunchne ka time. Patna me hamara response 90 minute ka hai, aur technician isi shahar se nikalta hai — kisi doosre shahar ke call-centre se nahi.",
+        "RO repair tab dhoondha jaata hai jab paani band ho chuka hota hai. Us waqt sabse badi cheez hai pahunchne ka time. Patna me hamara response 90 minute ka hai, aur technician isi shahar se nikalta hai — kisi doosre shahar ke call-centre se nahi.",
       points: [
         "Paas hone ka matlab 90 minute, agle din nahi",
         "Spare part gaadi me hota hai — \"part mangwana padega\" nahi sunna padta",
@@ -502,7 +502,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     faqs: [
       { q: 'How much does RO repair cost in Patna?', a: `The visit including full diagnosis and a TDS test is ₹${V}, against a market rate of ₹300 to ₹400. Repairs themselves usually land between ₹250 and ₹2,800 depending on the part — a sediment filter is ₹150 to ₹300, an adaptor ₹700 to ₹1,100, a booster pump ₹1,000 to ₹2,800, a 75 GPD membrane ₹1,100 to ₹2,400. You get the exact figure before any work starts and you approve it first.` },
       { q: 'My RO is not giving water at all — what is wrong?', a: 'In our Patna call history the large majority of no-water calls turn out to be a dead 24V adaptor or a completely choked sediment pre-filter, not the membrane. Other causes are a seized booster pump, a float valve stuck closed, or simply low inlet pressure from the supply. All of those are diagnosed inside the ₹200 visit, and most are under ₹1,000 to fix.' },
-      { q: 'How quickly can you reach me?', a: 'For calls placed before 5 PM we normally reach the same day, typically within 45 to 120 minutes depending on your area. Kankarbagh, Boring Road and Rajendra Nagar are quickest because we keep technicians stationed there. We work all seven days, 24 hours.' },
+      { q: 'How quickly can you reach me?', a: 'For calls placed before 5 PM we normally reach the same day, typically within 45 to 120 minutes depending on your area. Kankarbagh, Boring Road and Rajendra Nagar are quickest because we keep technicians stationed there. We work all seven days, 8 AM to 9 PM.' },
       { q: 'Do you repair all RO brands?', a: 'Yes — Kent, Aquaguard, Livpure, Pureit, AO Smith, Blue Star, Havells, Nasaka, Zero B, Tata Swach, LG, Faber, V-Guard, and locally assembled units, which are a large share of what is actually installed in Patna. Tell us the brand and model when you call so the right parts are on the van.' },
       { q: 'Is there a warranty on the repair?', a: `Every repair carries a ${SERVICE.warrantyDays}-day service warranty on our workmanship, and replacement parts carry their own manufacturer warranty of 6 to 12 months depending on the component. The part name goes on your bill, which is what makes a warranty claim straightforward later.` },
       { q: 'Do I pay if the machine cannot be repaired?', a: `You pay the ₹${V} visit charge, because the technician travelled and diagnosed. You pay nothing further. If the machine is beyond economic repair we will say so plainly — an old unit needing a pump, a board and a membrane together costs more than it is worth, and we would rather tell you that than take the money.` },
@@ -620,9 +620,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: 120,
     priceTo: 700,
     nearMe: {
-      heading: "RO Filter Change Near Me — Patna Me Filter Kab Aur Kahan",
+      heading: "RO Filter Change Patna — Filter Kab Aur Kahan",
       body:
-        "\"RO filter change near me\" wala aadmi aam taur par swaad ya speed ki dikkat se pareshan hota hai. Filter chhota kaam hai par galat filter lag jaye to membrane kharab ho jaata hai. Isliye paas wala, jaana-pehchana banda behtar hai.",
+        "Filter change dhoondne wala aadmi aam taur par swaad ya speed ki dikkat se pareshan hota hai. Filter chhota kaam hai par galat filter lag jaye to membrane kharab ho jaata hai. Isliye paas wala, jaana-pehchana banda behtar hai.",
       points: [
         "Patna ke TDS par kaun sa filter chahiye, wo reading dekh kar tay hota hai",
         "Purana filter aapko dikha kar nikala jaata hai",
@@ -688,7 +688,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
       'ro membrane replacement patna', 'ro membrane price patna',
       'ro membrane change cost', '75 gpd membrane price patna',
       '100 gpd membrane patna', 'ro membrane kab badle',
-      'membrane replacement near me',
+      'membrane replacement patna',
     ],
     lede: 'From ₹1,100 fitted · with the TDS numbers that prove you needed it',
     intro: [
@@ -745,9 +745,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: 1100,
     priceTo: 2400,
     nearMe: {
-      heading: "RO Membrane Replacement Near Me — Patna Me Asli Membrane Kaise Pehchane",
+      heading: "RO Membrane Replacement Patna — Asli Membrane Kaise Pehchane",
       body:
-        "\"RO membrane replacement near me\" me sabse bada dar duplicate membrane ka hota hai. Membrane sabse mehnga part hai aur bahar se laga hua nakli membrane 3 mahine me baith jaata hai. Paas ka wahi banda theek hai jo bill par part ka naam likh kar de.",
+        "Membrane replacement me sabse bada dar duplicate membrane ka hota hai. Membrane sabse mehnga part hai aur bahar se laga hua nakli membrane 3 mahine me baith jaata hai. Paas ka wahi banda theek hai jo bill par part ka naam likh kar de.",
       points: [
         "Membrane ka brand aur GPD bill par likha jaata hai",
         "Purana membrane aapke saamne nikala jaata hai",
@@ -877,9 +877,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: 500,
     priceTo: 6500,
     nearMe: {
-      heading: "Commercial RO Service Near Me — Patna Me Plant Band Ho To",
+      heading: "Commercial RO Service Patna — Plant Band Ho To",
       body:
-        "\"Commercial RO service near me\" school, hotel, hospital aur water plant wale tab search karte hain jab plant baith jaata hai aur rozana ka kaam ruk jaata hai. Yahan ghante ginne padte hain, din nahi. Commercial plant ka banda paas hona hi sabse badi baat hai.",
+        "Commercial RO service school, hotel, hospital aur water plant wale tab dhoondhte hain jab plant baith jaata hai aur rozana ka kaam ruk jaata hai. Yahan ghante ginne padte hain, din nahi. Commercial plant ka banda paas hona hi sabse badi baat hai.",
       points: [
         "Plant band ho to usi din visit — 250 LPH se 2000 LPH tak",
         "Bada pump, bada membrane aur dosing — sab Patna me stock me",
@@ -953,7 +953,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
       `RO service in Patna at ₹${V} visit charge — all brands, 90-minute response, 30-day warranty on every repair. Kankarbagh to Danapur. Call 8969821440.`,
     keywords: [
       'ro service in patna', 'ro service patna', 'ro servicing in patna',
-      'water purifier service in patna', 'ro service near me patna',
+      'water purifier service in patna', 'ro service in patna',
       'ro service centre in patna', 'ro service center patna',
       'best ro service in patna', 'ro water purifier service in patna',
       'ro service charge in patna', 'ro service cost patna',
@@ -962,7 +962,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
          our page and 1-20 times on every competitor ranking above us. */
       'water purifier service patna', 'water purifier repair patna',
       'ro water purifier service patna', 'ro water purifier repair',
-      'water purifier service near me', 'ro service center in patna',
+      'water purifier service patna', 'ro service center in patna',
       'ro servicing patna', 'purifier service patna',
     ],
     lede: `₹${V} visit charge · 90-minute response · every brand · pay after the job`,
@@ -971,7 +971,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
       'Most searches for RO service in Patna land on directory listings where twenty numbers are shown and none of them belongs to the person who will arrive at your door. The number there is usually a call centre that forwards the job to whichever freelancer is free, at whatever rate they decide on the spot. That is why the same service costs one customer ₹400 and the next ₹900 on the same street.',
       `We work differently because we are small and local. The visit charge is ₹${V}, fixed, and you are told it before the technician leaves. Parts are quoted from a written rate list before anything is opened, and nothing is replaced without your permission. Payment happens after the work is done and the water is running.`,
       'If the machine cannot be fixed the same day we say so on the visit, instead of fitting a temporary part and returning next week for a second charge.',
-      'People search for this job under several names — RO service in Patna, water purifier service in Patna, RO service near me, RO service centre in Patna, or simply an RO technician in Patna. It is all the same visit and the same fixed rate. Whether your machine is a domestic RO water purifier, a UV or UF unit, or a commercial plant, the diagnosis starts with the same TDS reading and the same written quote.',
+      'People search for this job under several names — RO service in Patna, water purifier service in Patna, RO repair Patna, RO service centre in Patna, or simply an RO technician in Patna. It is all the same visit and the same fixed rate. Whether your machine is a domestic RO water purifier, a UV or UF unit, or a commercial plant, the diagnosis starts with the same TDS reading and the same written quote.',
     ],
     steps: [
       { title: 'You call, we confirm the fault and the address', minutes: 2,
@@ -1003,9 +1003,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: V,
     priceTo: 2499,
     nearMe: {
-      heading: "RO Service Centre Near Me — Patna Me Service Centre Ka Matlab",
+      heading: "RO Service Centre Patna — Service Centre Ka Matlab",
       body:
-        "Log \"RO service centre near me\" ya \"RO service center near me\" dono tarah likhte hain. Patna me asli baat ye hai ki centre ka pata door ho ya paas, aapke ghar technician kitni der me pahunchta hai — wahi mayne rakhta hai.",
+        "Log \"RO service centre Patna\" ya \"RO service center Patna\" dono tarah likhte hain. Patna me asli baat ye hai ki centre ka pata door ho ya paas, aapke ghar technician kitni der me pahunchta hai — wahi mayne rakhta hai.",
       points: [
         "Centre Buddha Colony me hai, par technician 83 area me faile hue hain",
         "Dukaan par purifier le jaane ki zaroorat nahi — ghar par hi theek hota hai",
@@ -1032,18 +1032,18 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     ],
     faqs: [
       { q: 'What is the RO service charge in Patna?', a: `Our visit charge is ₹${V} and it is fixed. It covers travel, full diagnosis and a written TDS report, and you are told it on the phone before the technician leaves. A general service is ₹499 onwards including that visit. Parts are extra, quoted from a written rate list before anything is opened. The Patna market rate for a visit is ₹300 to ₹400, and several aggregators charge ₹399 just to arrive.` },
-      { q: 'How quickly can you reach for RO service in Patna?', a: 'Within 90 minutes across most of Patna, 24 hours a day, all seven days. Kankarbagh, Boring Road, Rajendra Nagar, Kadamkuan and Buddha Colony are usually faster. Danapur, Khagaul and Phulwari Sharif can take longer and we give you a realistic window when you call.' },
+      { q: 'How quickly can you reach for RO service in Patna?', a: 'Within 90 minutes across most of Patna during working hours, 8 AM to 9 PM, all seven days. Kankarbagh, Boring Road, Rajendra Nagar, Kadamkuan and Buddha Colony are usually faster. Danapur, Khagaul and Phulwari Sharif can take longer and we give you a realistic window when you call.' },
       { q: 'Which brands do you service in Patna?', a: 'Kent, Aquaguard, Livpure, Pureit, AO Smith, Blue Star, Havells, Aquafresh, Aquasure, Nasaka, Zero B, Tata Swach, LG, Whirlpool, Panasonic, Faber, V-Guard, Konvio Neer, AquaUltra and unbranded local assemblies. Twenty-one brands with stocked spares, plus commercial plants from 25 LPH to 1000 LPH.' },
       { q: 'Do you charge if the RO cannot be repaired?', a: `Only the ₹${V} visit charge, and you are told on the visit itself rather than after a part has been fitted. If the machine is genuinely beyond economical repair we say so and show you why, instead of replacing components one at a time across three visits.` },
       { q: 'Is there a warranty on RO service?', a: 'Thirty days on the work. If the same fault returns within that window the revisit is free with no second visit charge. Parts carry their own manufacturer warranty on top, and the make of every part fitted is written on your service card.' },
       { q: 'How often should an RO be serviced in Patna?', a: 'Every six months on municipal supply, every four on borewell. Patna groundwater runs hard across large parts of the city — Kankarbagh, Rajendra Nagar and Phulwari Sharif especially — and sediment filters choke faster there than the generic annual advice assumes. The honest test is your TDS reading, not the calendar.' },
       { q: 'Do you provide RO service in all areas of Patna?', a: 'Seventy-three localities with a dedicated page each — Kankarbagh, Boring Road, Patliputra Colony, Rajendra Nagar, Kadamkuan, Danapur, Khagaul, Phulwari Sharif, Bailey Road, Ashiana Nagar, Rajiv Nagar, Gardanibagh, Anisabad, Machhuatoli and more. If your locality is not listed, call — we still come, we just have not written the page yet.' },
       { q: 'Can I pay after the service is done?', a: 'Yes. Payment is after the work is finished and the water is running. Cash, UPI or card. Nothing is taken in advance and no deposit is asked for.' },
-      { q: 'Do you provide RO service on Sunday in Patna?', a: 'Yes, all seven days including most holidays, 24 hours. Weekend slots fill up early, so call in the morning if you need a same-day visit.' },
+      { q: 'Do you provide RO service on Sunday in Patna?', a: 'Yes, all seven days including most holidays, 8 AM to 9 PM. Weekend slots fill up early, so call in the morning if you need a same-day visit.' },
       { q: 'What is the difference between RO service and RO repair?', a: 'A service is scheduled maintenance — filters cleaned or changed, tank sanitised, TDS re-set, seals checked. A repair is fixing something that has broken: a pump, an SMPS, a solenoid, a leak. Most calls that come in as "repair" turn out to be a service that was left too long.' },
       { q: 'Is water purifier service in Patna the same as RO service?', a: 'Yes, the same visit. "Water purifier" is the general name and "RO" is the technology inside most of them. We also service UV and UF units that are not RO at all, and gravity purifiers like Pureit Classic. The visit charge is the same ₹' + String(V) + ' whichever you have.' },
       { q: 'Are you an RO service centre in Patna or an individual technician?', a: 'We are a service centre with our own technicians, working out of Buddha Colony since 2019. You get the same person on repeat visits where possible, and your machine history stays on one service card. That is the difference from a call-centre listing that forwards your job to whoever is free that day.' },
-      { q: 'Do you do RO service near me in my area of Patna?', a: 'Seventy-three localities have their own page with local response times — Kankarbagh, Boring Road, Rajendra Nagar, Patliputra Colony, Danapur, Khagaul, Phulwari Sharif, Ashiana Nagar and more. If yours is not listed, call anyway. The whole of Patna is inside our 25 km service radius.' },
+      { q: 'Do you cover my area of Patna?', a: 'Seventy-three localities have their own page with local response times — Kankarbagh, Boring Road, Rajendra Nagar, Patliputra Colony, Danapur, Khagaul, Phulwari Sharif, Ashiana Nagar and more. If yours is not listed, call anyway. The whole of Patna is inside our 25 km service radius.' },
       { q: 'Do you handle water purifier repair as well as routine RO servicing?', a: 'Both. Water purifier repair is the breakdown job — no water, a leak, a dead pump, a burnt SMPS. RO servicing is the planned visit where filters are changed, the tank is sanitised and the TDS is reset. Most people call us for the first and then move to a schedule for the second, because planned servicing is what stops breakdowns.' },
       { q: 'Is there an RO service center near Kankarbagh or Boring Road?', a: 'Our RO service center is in Buddha Colony and technicians are stationed towards Kankarbagh, Boring Road and Rajendra Nagar, which is why those areas usually see a faster response. You do not need to bring the machine anywhere — every job listed on this page is done at your home.' },
     ],
@@ -1102,13 +1102,18 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
      * roservicecentrepatna.in ka title bhi "RO Service Centre Patna" hai.
      * Pehle hamara "Centre IN Patna" tha = exact match nahi tha.
      * H1 me "in" rehne diya, wo padhne me behtar hai. */
-    title: `RO Service Centre Patna — ₹${V} Visit`,
-    h1: 'RO Service Centre in Patna',
+    /* 🔴 WALK-IN / ADDRESS PAGE (deep audit). Pehle title "RO Service
+       Centre Patna" tha aur H1 "RO Service Centre in Patna" — dono head
+       term family me the, isliye ye page /ro-service-in-patna aur homepage
+       ke saath ladta tha. GSC me iska apna koi click nahi hai.
+       Ab iska saaf kaam: Buddha Colony ka asli pata aur walk-in. */
+    title: `Aqua Perl RO Service Centre, Buddha Colony Patna`,
+    h1: 'Aqua Perl RO Service Centre — Buddha Colony, Patna',
     description:
       `Aqua Perl RO service centre in Patna — Buddha Colony. Doorstep repair, filter and membrane change at ₹${V} visit. All brands. 30-day warranty. Call 8969821440.`,
     keywords: [
       'ro service centre patna', 'ro service center patna',
-      'water purifier service centre patna', 'ro service centre near me',
+      'water purifier service centre patna', 'ro service centre in patna',
       'nearby ro service centre', 'ro service centre number patna',
       'ro repair centre patna', 'ro care centre patna',
     ],
@@ -1188,9 +1193,9 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
     priceFrom: V,
     priceTo: 2800,
     nearMe: {
-      heading: 'Nearby RO Service Centre — Patna Me Kaun Sa Centre Chunein',
+      heading: 'RO Service Centre Patna — Kaun Sa Centre Chunein',
       body:
-        'Searching for a nearby RO service centre in Patna throws up a lot of numbers and very few addresses. Three checks separate a real centre from a call-forwarding number, and all three take under a minute.',
+        'Searching for an RO service centre in Patna throws up a lot of numbers and very few addresses. Three checks separate a real centre from a call-forwarding number, and all three take under a minute.',
       points: [
         'Ask for the street address, then look it up on the map. Ours is Sai Gali, opposite B-62, Buddha Colony, Patna 800001.',
         'Ask whether the bill will carry a business name and a warranty period. A forwarded job usually cannot give you either.',

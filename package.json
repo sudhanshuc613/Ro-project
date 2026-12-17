@@ -13,6 +13,7 @@
     "db:migrate": "prisma migrate dev && npm run db:search",
     "db:search": "psql $DATABASE_URL -f prisma/migrations/00_search_extensions/migration.sql",
     "db:seed": "tsx prisma/seed.ts",
+    "seo:titles": "node scripts/update-seo-titles.mjs",
     "db:setup": "npm run db:push && npm run db:seed",
     "db:studio": "prisma studio",
     "db:raw": "psql $DATABASE_URL -f db/schema.sql",

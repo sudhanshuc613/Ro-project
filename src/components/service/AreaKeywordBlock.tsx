@@ -230,19 +230,34 @@ export default function AreaKeywordBlock({
           </Link>
         </p>
 
-        {/* ── 6. "RO service near me in {A}" + "{A} Patna RO repair" ── */}
+        {/* ── 6. "{A} Patna RO repair" ──
+            🔴 BADLA GAYA (deep audit, 17 Dec). Pehle heading thi
+            "RO Service Near Me in {A} — {A} Patna RO Repair". Usi page par
+            upar NearMeResolver bhi near-me heading de raha tha — ek hi page
+            par do. Ab area page par generic near-me phrase bilkul nahi hai;
+            area ka naam + Patna + asli kaam hai. */}
         <div className="mt-10 rounded-2xl bg-navy-900 p-6 text-white md:p-8">
           <h3 className="text-xl font-black md:text-2xl">
-            RO Service Near Me in {A} &mdash; {A} Patna RO Repair
+            {A} Patna RO Repair &mdash; Gali Ka Naam Bata Dijiye
           </h3>
           {/* 11 Oct 2026 — owner ne Google par "RO service Center near me"
               search kiya aur site dikhi hi nahi. Scan me nikla: ye phrase
               144 me se 0 page par tha. Dono spelling (center + centre)
               isliye ki India me log "center" type karte hain, par hamari
               site par 34 baar "centre" aur sirf 4 baar "center" tha. */}
+          {/* 🔴 BADLA GAYA (deep audit). Pehle yahan teen "near me" variant
+              ek hi line me &middot; se jude the — "RO service center near me ·
+              RO service centre near me · water purifier service near me".
+              Ye theek wahi pattern hai jiska naam Google ki apni spam policy
+              me hai: "blocks of text that list cities and regions a page is
+              trying to rank for". 83 area page par ye line copy thi.
+              Aur Google "near me" ko page par match karta hi nahi — wo phrase
+              hata kar searcher ki location daalta hai. Iski jagah ab wahi
+              jaankari hai jo sach me kaam karti hai: area ka naam + pincode
+              (top-3 pages me 85% par jagah ka naam hota hai, "near" sirf
+              20% par — RicketyRoo 2026). */}
           <p className="mt-2 text-sm font-semibold text-aqua-200">
-            RO service center near me &middot; RO service centre near me &middot; water
-            purifier service near me &mdash; {A}, {SERVICE.city} {pin}
+            {A}, {SERVICE.city} {pin} &mdash; RO service, repair aur filter change
           </p>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-100">
             Phone par {A} ka naam aur gali ka landmark bata dijiye &mdash; {lm1} ya {lm2} &mdash;

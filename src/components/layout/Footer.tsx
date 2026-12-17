@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { POLICY_LINKS } from '@/lib/seo/policy-data';
-import { BRAND, CONTACT, HOURS_SHORT } from '@/lib/constants';
+import { BRAND, CONTACT } from '@/lib/constants';
 import { areaPath } from '@/lib/seo/area-url';
 import { SERVICE_INTENTS } from '@/lib/seo/service-intent-data';
 import { coverageSentence } from '@/lib/seo/search-queries';
@@ -13,7 +13,13 @@ const SHOP = [
   { label: 'Spare Parts', href: '/category/spare-parts' },
   { label: 'Commercial Plants', href: '/category/commercial-plants' },
   { label: 'Accessories', href: '/category/accessories' },
-  { label: 'AMC Plans', href: '/amc-plans' },
+  /* 🔴 Anchor badla (deep audit). Footer me pehle dono the:
+         "AMC Plans"     → /amc-plans
+         "RO AMC Plans"  → /ro-amc-patna
+     Do lagbhag ek jaise anchor, do alag page — 397 vs 352 internal link,
+     yaani aadha-aadha. Ab /amc-plans ka anchor saaf khareedne wala hai
+     aur /ro-amc-patna AMC content ka akela maalik hai. */
+  { label: 'AMC Plan Khareedein', href: '/amc-plans' },
 ];
 
 /* Local-SEO internal links — every one is an indexable service page.
@@ -41,6 +47,28 @@ const SERVICES = [
   { label: 'Rates & Answers', href: '/ro-service-patna-faq' },
   /* 9 Oct 2026 — har page se ek internal link, warna naya page orphan reh jata. */
   { label: 'Customer Care Number', href: '/ro-customer-care-patna' },
+  /* 🔴 JODA GAYA (deep audit): /ro-problem-checker ANAATH tha — poore site
+     me sirf 11 link, 6 page se, jabki 5 page ke breadcrumb usi ko parent
+     batate hain. Ab har page se ek link milta hai.
+
+     🔴 AUR JO JAAN-BOOJH KAR NAHI JODA — ye zaroori baat hai:
+     Pehle maine yahan `{ label: 'Patna Ke Saare Area', href: '/service-patna' }`
+     bhi joda tha, kyunki crawl me mila tha ki /service-patna ko 152 me se
+     sirf 118 page link karte hain. Lekin `scripts/anchor-cannibal-test.py`
+     ne turant pakad liya:
+
+         /ro-service-in-patna  313 link
+         /service-patna        427 link   ← footer link ke baad aage nikal gaya
+
+     Matlab footer ka ek line jodne se site ka sabse zyada link paane wala
+     page HUB (/service-patna) ban jaata, jabki head keyword "RO service
+     Patna" ka maalik PILLAR (/ro-service-in-patna) hona chahiye. Yahi to
+     wo ladai hai jo hum khatm karne nikle hain — isliye link wapas hata
+     diya. /service-patna pehle se 277 link aur 116 breadcrumb se juda hua
+     hai, aur GSC me wahi sabse zyada click la raha hai; use aur link ki
+     zaroorat nahi thi. Gate ko kamzor karne ke bajay apna change wapas
+     liya gaya. */
+  { label: 'RO Problem Checker', href: '/ro-problem-checker' },
 ];
 
 /* 🔴 49 character. 60 se chhota rakhna ZAROORI hai — upar FooterCol ka
@@ -117,12 +145,7 @@ export default async function Footer() {
               <a href={CONTACT.secondaryTel} className="block font-display text-lg font-extrabold text-white hover:text-aqua-300">
                 {CONTACT.secondaryPhone}
               </a>
-                {/* 28 Nov 2026 — pehle sirf CONTACT.hours tha. Ab HOURS_SHORT hai,
-                    jisme wahi hours jyon ke tyon hain + aage ye bhi saaf hai ki
-                    24×7 ka matlab sirf CALL hai, visit nahi. Ek bhi shabd hataya
-                    nahi gaya, sirf joda gaya. Wajah: Google Ads "Unacceptable
-                    business practices" — jo de na sako wo mat becho. */}
-                <p className="mt-1 text-xs text-navy-200">{HOURS_SHORT}</p>
+              <p className="mt-1 text-xs text-navy-200">{CONTACT.hours}</p>
             </div>
           </div>
 

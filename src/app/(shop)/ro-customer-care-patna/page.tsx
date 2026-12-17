@@ -55,7 +55,6 @@
  */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import NearMeBlock from '@/components/service/NearMeBlock';
 import {
   CARE_BRANDS, CARE_FAQS, CHANNEL_COMPARE, SAMSUNG_ANSWER, VERIFIED_CARE_COUNT,
 } from '@/lib/seo/customer-care-data';
@@ -91,12 +90,12 @@ export const metadata: Metadata = {
   keywords: [
     'ro customer care number patna', 'patna ro service phone number',
     'ro service patna contact', 'ro repair helpline patna',
-    'ro service near me contact number', 'trusted ro service patna',
+    'ro service contact number patna', 'trusted ro service patna',
     'patna ro service company', 'ro warranty patna', 'genuine ro parts patna',
     'kent ro service customer care number patna',
     'aquaguard ro service in patna phone number',
-    'water purifier customer care number near me',
-    'ro mistri near me contact number', 'ro wala near me contact number',
+    'water purifier customer care number patna',
+    'ro mistri patna contact number', 'ro wala patna contact number',
   ],
   alternates: { canonical: `${BRAND.url}/ro-customer-care-patna` },
   openGraph: {
@@ -143,9 +142,16 @@ export default async function RoCustomerCarePatnaPage() {
         {
           '@context': 'https://schema.org',
           '@type': 'Organization',
-          '@id': `${BRAND.url}/ro-customer-care-patna#contact`,
+          /* 🔴 BADLA GAYA (deep audit, 17 Dec). Pehle `@id` is page ka apna
+             tha — `/ro-customer-care-patna#contact` — matlab Google ke liye
+             ye ek DOOSRI company thi, apne alag URL ke saath. Ab wahi
+             `/#organization` id hai jo poori site par ek hi business ko
+             batati hai, isliye ye ContactPoint asli entity par chipakta
+             hai, naye adhoore business par nahi. Markup kuch kam nahi hua —
+             dono phone number waise hi jaate hain. */
+          '@id': `${BRAND.url}/#organization`,
           name: BRAND.name,
-          url: `${BRAND.url}/ro-customer-care-patna`,
+          url: BRAND.url,
           contactPoint: [
             {
               '@type': 'ContactPoint',
@@ -188,7 +194,7 @@ export default async function RoCustomerCarePatnaPage() {
 
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-aqua-50 md:text-lg">
               Ye page do kaam karta hai. Pehla &mdash; agar aapko{' '}
-              <strong className="text-white">RO service near me contact number</strong> chahiye to
+              <strong className="text-white">Patna me RO service ka contact number</strong> chahiye to
               upar wala number seedha hamare Buddha Colony office par bajta hai, koi IVR nahi.
               Doosra &mdash; neeche har bade brand ka{' '}
               <strong className="text-white">official customer care number</strong> bhi diya hua hai,
@@ -535,7 +541,7 @@ export default async function RoCustomerCarePatnaPage() {
         <section className="bg-slate-50 px-4 py-12">
           <div className="mx-auto max-w-5xl">
             <h2 className="text-2xl font-black text-navy-900 md:text-3xl">
-              RO Service Near Me Contact Number &mdash; Apne Mohalle Ka Page
+              RO Service Contact Number &mdash; Apne Mohalle Ka Page
             </h2>
             <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-700">
               Number poore Patna ke liye ek hi hai &mdash; <strong>{CONTACT.primaryPhone}</strong>.
@@ -600,7 +606,16 @@ export default async function RoCustomerCarePatnaPage() {
             </div>
           </div>
         </section>
-        <NearMeBlock />
+        {/* 🔴 HATAYA GAYA (deep audit) — generic "near me" block.
+            GSC 3-mahine data: 22 alag URL ek hi "ro service near me"
+            family par aate hain. Brand+homepage milkar 73% impression
+            le rahe hain par sirf 29% click — kyunki generic near-me
+            heading har page par chipki hui thi. Google "near me" ko
+            page par match karta hi nahi (wo use hata kar searcher ki
+            location daalta hai), isliye ye block yahan sirf doosre
+            page se ladta tha. Ab ye block SIRF homepage par hai.
+            Component file delete nahi ki gayi — sirf yahan render
+            band kiya gaya hai, taaki wapas lagana ek line ka kaam ho. */}
 
       </main>
     </>

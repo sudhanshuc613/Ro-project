@@ -108,15 +108,15 @@ export default function NearMeResolver({ area, as = 'h2' }: NearMeResolverProps)
         <div className="mx-auto max-w-3xl rounded-2xl bg-sand-100 p-5 ring-1 ring-navy-100 md:p-7">
           <Heading className="font-display text-xl font-extrabold text-navy-700 md:text-2xl">
             {area
-              ? `RO Service Near Me — ${area.name}, Patna`
-              : 'RO Service Near Me — Patna'}
+              ? `${area.name} Me Aapke Sabse Paas — RO Service`
+              : 'Aapke Sabse Paas Kaun Hai — RO Service Patna'}
           </Heading>
 
           {/* 🔴 60 char se lambi har line me area ka apna data hai (depth gate). */}
           {area ? (
             <>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                {area.name} me &ldquo;RO service near me&rdquo; ka matlab{' '}
+                {area.name} me aapke sabse paas service ka matlab{' '}
                 {area.responseMin} minute response, pincode {area.pincodes[0]} aur
                 TDS {area.tdsRange} hai.
               </p>

@@ -108,12 +108,12 @@ while IFS='|' read -r path want; do
   check_glued  "$path" "$txt"
   check_phrase "$path" "$txt" "$want"
 done <<'ROWS'
-/|RO Service Near Me in Patna
+/|Ghar Par RO Service
 /ro-service-in-patna|RO Service in Patna
 /ro-repair-patna|RO Repair in Patna
 /ro-amc-patna|RO AMC in Patna
 /ro-installation-patna|RO Installation in Patna
-/ro-services-patna|RO Services in Patna
+/ro-services-patna|RO Service Rate List Patna
 /service-patna|Water Purifier Repair in Patna
 /ro-service-patna/kankarbagh|RO Service in Kankarbagh, Patna
 /ro-service-patna/boring-road|RO Service in Boring Road, Patna
@@ -132,7 +132,7 @@ done <<'ROWS'
 /commercial-ro-service-patna|Commercial RO Plant Service in Patna
 /ro-filter-change-patna|RO Filter Change in Patna
 /ro-membrane-replacement-patna|RO Membrane Replacement in Patna
-/amc-plans|RO Annual Maintenance Plans in Patna
+/amc-plans|Apna AMC Plan Chuniye
 ROWS
 
 # ─────────────────────────────────────────────────────────────────────────────

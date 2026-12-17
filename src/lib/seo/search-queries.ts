@@ -77,10 +77,10 @@ export interface SearchAnswer {
 export function searchAnswers(gbp: GbpValues = GBP_FALLBACK): SearchAnswer[] {
   return [
   {
-    query: 'ro service patna near me',
-    heading: 'RO Service Patna Near Me — Kitni Der Me Pahunchte Hain',
+    query: 'ro service patna',
+    heading: 'RO Service Patna — Kitni Der Me Pahunchte Hain',
     answer:
-      `Agar aap "RO service Patna near me" dhoondh rahe hain, to ye hamara seedha jawab hai: ` +
+      `Agar aap Patna me RO service dhoondh rahe hain, to ye hamara seedha jawab hai: ` +
       `hum Patna ke ${'83'} mohallon me jaate hain aur zyadatar pate pe ${SERVICE.responseTime} ke andar ` +
       `technician pahunch jaata hai. Visit charge ₹${SERVICE.visitCharge} hai aur wo pehle hi bata diya jaata hai — ` +
       `phone pe ek rate, ghar pe doosra rate wali baat hamare yahan nahi hoti.`,
@@ -123,10 +123,10 @@ export function searchAnswers(gbp: GbpValues = GBP_FALLBACK): SearchAnswer[] {
       `bina reading dikhaye membrane badalne ki salah dene wale se saawdhan rahiye.`,
   },
   {
-    query: 'ro service near me',
-    heading: 'RO Service Near Me — Kaise Confirm Karein Ki Hum Aate Hain',
+    query: 'ro service mere area me',
+    heading: 'Mere Area Me Aate Hain Ya Nahi — Kaise Confirm Karein',
     answer:
-      `"RO service near me" search karne ke baad sabse pehle ye confirm kijiye ki service ` +
+      `Service bulane se pehle sabse pehle ye confirm kijiye ki service ` +
       `waala aapke mohalle me sach me aata hai. Hamare paas Patna ke har coverage area ka ` +
       `apna page hai jisme uska pincode, wahan ka TDS range aur wahan sabse zyada hone wali ` +
       `kharabi likhi hai. Apna area khol kar dekh lijiye — agar wo list me hai to hum wahan jaate hain.`,
@@ -142,10 +142,10 @@ export function searchAnswers(gbp: GbpValues = GBP_FALLBACK): SearchAnswer[] {
      Alag /ro-service-near-me page banate to wo homepage se hi ladta.
      ══════════════════════════════════════════════════════════════════════ */
   {
-    query: 'ro mechanic near me',
-    heading: 'RO Mechanic Near Me — Mistri Aur Technician Me Farak',
+    query: 'ro mechanic patna',
+    heading: 'RO Mechanic Patna — Mistri Aur Technician Me Farak',
     answer:
-      `Patna me log "RO mechanic near me" aur "RO mistri near me" dono likhte hain, aur dono ka ` +
+      `Patna me log "RO mechanic" aur "RO mistri" dono likhte hain, aur dono ka ` +
       `matlab ek hi hai. Par kaam karne wale do tarah ke hote hain. Pehla — wo jo sirf filter ` +
       `badalna jaanta hai. Doosra — wo jo TDS meter se naap kar batata hai ki asli kharabi kahan ` +
       `hai. Hamare paas har area ke liye trained technician hai jo meter saath leke chalta hai, ` +
@@ -153,10 +153,10 @@ export function searchAnswers(gbp: GbpValues = GBP_FALLBACK): SearchAnswer[] {
       `hai, diagnosis nahi.`,
   },
   {
-    query: 'best ro service near me',
-    heading: 'Best RO Service Near Me — Dawa Nahi, Check List',
+    query: 'best ro service patna',
+    heading: 'Best RO Service Patna — Dawa Nahi, Check List',
     answer:
-      `"Best RO service near me" ya "best RO repair in Patna" — ye dono search karne wale ko hum ` +
+      `"Best RO service" ya "best RO repair in Patna" — ye dono search karne wale ko hum ` +
       `apne aap ko best nahi bolte, kyunki wo koi bhi bol sakta hai. Iske bajay 4 cheez khud check ` +
       `kijiye: TDS meter saath laaya ya nahi, rate kaam se pehle bataya ya baad me, purana nikala ` +
       `hua part wapas diya ya nahi, aur bill par warranty likhi hai ya sirf zubani. ` +
@@ -165,10 +165,10 @@ export function searchAnswers(gbp: GbpValues = GBP_FALLBACK): SearchAnswer[] {
       `jo aap khud padh sakte hain.`,
   },
   {
-    query: 'nearby ro service centre',
-    heading: 'Nearby RO Service Centre — Asli Dukaan Hai Ya Sirf Number',
+    query: 'ro service centre patna address',
+    heading: 'RO Service Centre Ka Pata — Asli Dukaan Hai Ya Sirf Number',
     answer:
-      `"Nearby RO service centre" dhoondhte waqt ek cheez zaroor dekhiye — unka pata hai ya sirf ` +
+      `RO service centre dhoondhte waqt ek cheez zaroor dekhiye — unka pata hai ya sirf ` +
       `ek mobile number. Bahut saare listings call centre ke hote hain jo aapki request kisi bhi ` +
       `freelancer ko bech dete hain, aur baad me koi zimmedar nahi hota. Hamara pata ` +
       `${CONTACT.address.street}, ${CONTACT.address.locality}, ${SERVICE.city} ${CONTACT.address.pincode} hai. ` +
@@ -176,15 +176,15 @@ export function searchAnswers(gbp: GbpValues = GBP_FALLBACK): SearchAnswer[] {
       `hona hi asli farak hai.`,
   },
   {
-    query: 'aquaguard service near me',
-    heading: 'Aquaguard Service Near Me — Company Se Ya Humse',
+    query: 'aquaguard service patna',
+    heading: 'Aquaguard Service Patna — Company Se Ya Humse',
     answer:
-      `"Aquaguard service near me" search karne par pehla sawaal ye hai ki machine warranty me hai ` +
+      `Aquaguard service dhoondhte waqt pehla sawaal ye hai ki machine warranty me hai ` +
       `ya nahi. Warranty me hai to Eureka Forbes ko hi call kijiye, wahan kaam free hai — unka ` +
       `number hamare customer care page par bhi likha hua hai. Warranty khatam ho chuki hai to ` +
       `hum sasta aur tez padte hain: ₹${SERVICE.visitCharge} visit, ${SERVICE.responseTime} ka target, ` +
       `aur Aquaguard ke saath Kent, Pureit, Livpure aur AO Smith bhi ek hi visit me dekh lete hain. ` +
-      `Yahi baat Kent RO service near me dhoondhne walon par bhi laagu hoti hai.`,
+      `Yahi baat Kent RO service dhoondhne walon par bhi laagu hoti hai.`,
     },
   ];
 }

@@ -1,0 +1,218 @@
+===========================================================
+  PADHO-PEHLE.txt   —   AQUA PERL PURI WEBSITE (FULL CODE)
+  Date: 17 December  |  Folder: aquanexa  |  497 files
+===========================================================
+
+Ye ZIP me AAPKI PURI WEBSITE ka code hai — adha-adhura patch nahi.
+Jo 35 file maine badli hai wo bhi isi ke andar hai, baki 462 file
+bilkul waisi hi hai jaisi abhi aapke live site par hai (byte-to-byte
+match karke check ki gayi hai).
+
+Ye ZIP zero se test ho chuka hai:
+  npm install  →  prisma generate  →  db push  →  seed  →
+  tsc (0 error)  →  next build (217/217 page bane)  →
+  4 gate script  →  162 PASS / 0 FAIL  →  150 URL crawl saaf.
+
+
+-----------------------------------------------------------
+  [1]  ZIP ME KYA-KYA HAI
+-----------------------------------------------------------
+  aquanexa/
+    src/            — saara website code (pages, components, lib)
+    prisma/         — database schema + seed.ts
+    public/         — images, robots.txt, llms.txt (NAYA)
+    scripts/        — gate scripts + update-seo-titles.mjs (NAYA)
+    package.json, next.config, tailwind, tsconfig ... sab config
+    .env.example    — env variable ke naam (value khaali hai)
+    PADHO-PEHLE.txt      — ye file
+    BADLAV-KI-LIST.txt   — ek-ek badlav ki poori list
+
+  JO JAAN-BOOJH KAR NAHI DAALA (daalna galat hota):
+    .env                 — aapke asli password/DB key. Server par
+                           pehle se set hai, chhedna mat.
+    node_modules/        — npm install se khud ban jaata hai
+    .next/               — build se khud banta hai
+    .git/                — git history
+    tsconfig.tsbuildinfo — build ka temporary cache
+    near-me-grid.json    — purana research data, code use nahi karta
+
+
+-----------------------------------------------------------
+  [2]  SABSE ZAROORI BAAT — PEHLE YE PADHO
+-----------------------------------------------------------
+  🔴 Sirf code upload karne se HOMEPAGE aur /service-patna ka
+     TITLE NAHI BADLEGA.
+
+  Kyun: aapki site title/description DATABASE (seo_metadata table)
+  se uthati hai, page.tsx file se nahi. Database me purana title
+  pehle se bhara hua hai, isliye wahi dikhta rahega.
+
+  Deploy ke baad ye 2 title database me badalna ZAROORI hai.
+  Niche step [5] me dono tarike diye hai (admin panel se — sabse
+  aasan, ya command se). Ye step chhoda to aadha kaam bekaar.
+
+
+-----------------------------------------------------------
+  [3]  UPLOAD KARNE SE PEHLE — BACKUP
+-----------------------------------------------------------
+  1. Vercel → apna project → Deployments → sabse upar wali
+     (abhi jo live hai) deployment ke "..." menu me jaake
+     uska URL/commit id note kar lo. Kuch bigda to usi par
+     "Promote to Production" dabaake 1 minute me wapas aa jaoge.
+  2. GitHub par jo code abhi hai wo apne aap history me rehta hai,
+     isliye alag se backup ki zaroorat nahi — par chaho to repo ka
+     "Download ZIP" karke rakh lo.
+  3. Database ka kuch nahi badal raha. Seed dobara mat chalana.
+
+
+-----------------------------------------------------------
+  [4]  UPLOAD KAISE KARE
+-----------------------------------------------------------
+  Aapki site GitHub se Vercel par auto-deploy hoti hai.
+  Do raaste hai — A (GitHub website se, bina terminal) ya
+  B (computer se git command). Koi EK chuno.
+
+  ─── TARIKA A : GITHUB WEBSITE SE (terminal ki zaroorat nahi) ───
+
+   A1. ZIP ko computer me extract karo → "aquanexa" folder milega.
+   A2. GitHub.com par apne website wale repo me jao.
+   A3. Add file → Upload files par click karo.
+   A4. aquanexa folder KHOLO, aur uske ANDAR ki saari files/folders
+       select karke browser me drag karo.
+       ⚠️ "aquanexa" folder khud mat drag karna — uske andar ka
+          saaman (src, prisma, public, package.json...) drag karna.
+   A5. Upload hone ka wait karo (497 file hai, 2-5 minute lagenge).
+   A6. Niche "Commit changes" box me likho:
+         SEO keyword cannibalization fix - 17 Dec
+       aur "Commit directly to the main branch" select karke
+       Commit changes dabao.
+   A7. Vercel khud build shuru kar dega. Vercel → Deployments me
+       dekho, 2-4 minute me "Ready" ho jayega.
+
+   ⚠️ Tarika A me purani file hat-ti nahi, sirf overwrite hoti hai.
+      Yahan koi file delete nahi karni hai, isliye ye safe hai.
+
+  ─── TARIKA B : GIT COMMAND SE (zyada safe, zyada saaf) ───
+
+   B1. ZIP extract karo.
+   B2. Terminal kholo, apne purane repo folder me jao:
+         cd <apna-repo-folder>
+         git pull
+   B3. Naye folder ka saaman purane folder me copy karo
+       (.git ko chhodkar):
+         Windows PowerShell:
+           robocopy "C:\path\to\aquanexa" "." /E /XD .git node_modules .next
+         Mac/Linux:
+           rsync -a --exclude .git --exclude node_modules --exclude .next \
+                 /path/to/aquanexa/ ./
+   B4. Dekho kya-kya badla:
+         git status
+         git diff --stat
+       (35 file dikhni chahiye — list BADLAV-KI-LIST.txt me hai)
+   B5. Push karo:
+         git add -A
+         git commit -m "SEO keyword cannibalization fix - 17 Dec"
+         git push
+   B6. Vercel apne aap deploy kar dega.
+
+  ─── ENV VARIABLES ───
+   Kuch naya env variable ADD NAHI karna hai. Jo Vercel me pehle
+   se hai (DATABASE_URL, DIRECT_URL, NEXTAUTH_URL, NEXTAUTH_SECRET)
+   wahi chalega. .env file ZIP me nahi hai — isiliye use haath
+   mat lagana.
+
+
+-----------------------------------------------------------
+  [5]  🔴 DEPLOY KE BAAD — TITLE WALA STEP (MANDATORY)
+-----------------------------------------------------------
+  Deploy "Ready" hone ke baad hi ye karna hai.
+
+  ── TARIKA 1 : ADMIN PANEL SE (sabse aasan, 2 minute) ──
+
+   1. https://rokadoctor.in/admin par login karo.
+   2. Left menu me "SEO" kholo.
+   3. Path  "/"  wali row edit karo:
+
+      Title:
+Aqua Perl — RO Service in Patna · ₹200 Visit, 90 Min
+
+      Description:
+Patna me RO repair, installation aur AMC — ₹200 visit charge, 90 minute me technician, sab brand, 30-din warranty. Call 8969821440.
+
+   4. Save karo.
+   5. Path  "/service-patna"  wali row edit karo:
+
+      Title:
+Water Purifier Repair Patna — 83 Area, 21 Brand
+
+   6. Save karo.
+
+   ⚠️ Upar ke text ko BILKUL waise hi copy karna — "—" (lamba dash),
+      "·" (dot) aur "₹" sab same rehne chahiye.
+
+  ── TARIKA 2 : COMMAND SE (agar computer par repo hai) ──
+
+      cd <apna-repo-folder>
+      npm install
+      DATABASE_URL="<Vercel wala production DATABASE_URL>" npm run seo:titles
+
+   Output aisa aayega:
+      ✓ /              — title update ho gaya
+      ✓ /service-patna — title update ho gaya
+      Badle gaye: 2    Pehle se sahi: 0
+
+   Ye script ko kitni bhi baar chalao, nuksaan nahi hota. Dusri
+   baar chalane par "Badle gaye: 0, Pehle se sahi: 2" likhega.
+
+
+-----------------------------------------------------------
+  [6]  DEPLOY KE BAAD CHECK KARNA (5 minute)
+-----------------------------------------------------------
+  Browser me Ctrl+Shift+R (hard refresh) karke kholo:
+
+   □ https://rokadoctor.in/
+       → browser tab par: Aqua Perl — RO Service in Patna · ₹200 Visit, 90 Min
+       → page par bada heading: Ghar Par RO Service — Patna
+   □ https://rokadoctor.in/service-patna
+       → tab par: Water Purifier Repair Patna — 83 Area, 21 Brand
+   □ https://rokadoctor.in/ro-service-in-patna
+       → tab par: RO Service in Patna — ₹200 Visit, All Brands · 8969821440
+       (ye hamara MAIN page hai — iska title/H1 jaan-boojh kar
+        bilkul nahi badla)
+   □ https://rokadoctor.in/service-patna/kankarbagh
+       → heading: Kankarbagh Me Aapke Sabse Paas — RO Service
+   □ https://rokadoctor.in/ro-services-patna
+       → tab par: RO Service Rate List Patna 2026 — Har Kaam ka Rate
+   □ https://rokadoctor.in/amc-plans
+       → page par: Apna AMC Plan Chuniye
+   □ https://rokadoctor.in/llms.txt  → file khulni chahiye
+
+  Phone number, rate, WhatsApp, booking form — sab pehle jaisa hi
+  chalna chahiye. Kuch bhi feature nahi hataya gaya hai.
+
+
+-----------------------------------------------------------
+  [7]  AGAR KUCH BIGAD JAYE
+-----------------------------------------------------------
+  Vercel → Deployments → purani wali (jo pehle live thi) →
+  "..." → "Promote to Production". 1 minute me site wapas purani.
+  Title wapas chahiye to admin → SEO me purana title likh dena.
+
+
+-----------------------------------------------------------
+  [8]  UPLOAD KE BAAD GOOGLE ME KYA KARNA HAI
+-----------------------------------------------------------
+  Search Console → URL Inspection → "Request Indexing" in par:
+     /  ·  /service-patna  ·  /ro-services-patna  ·
+     /ro-service-centre-patna  ·  /ro-service-patna-faq  ·
+     /amc-plans  ·  /service-patna/kankarbagh  ·
+     /service-patna/boring-road  ·  /service-patna/brand/kent  ·
+     /service-patna/brand/aquaguard
+
+  🔴 /ro-service-in-patna ko request indexing MAT karna.
+     Wo abhi theek rank kar raha hai, usse chhedna nahi hai.
+
+  NATEEJA KAISE NAAPE (3-4 hafte baad):
+     GSC → Performance → last 3 months → query "ro service near me"
+     → Pages tab → URL ki ginti. Abhi 22 hai. Ye ginti girni
+     chahiye (5-8 tak). Yahi is poore kaam ka asli score hai.

@@ -66,18 +66,43 @@ export function localBusinessSchema(
      constants.ts ka number chalta hai, yani purana vyavhaar bilkul waisa hi. */
   gbp: GbpValues = GBP_FALLBACK,
 ): Json {
-  const label = area ? `${BRAND.name} — RO Service in ${area.name}, Patna` : `${BRAND.name} RO Service Patna`;
+  /* 🔴 ENTITY CONSOLIDATION — GSC evidence se (deep audit).
+     ══════════════════════════════════════════════════════════════════════
+     Pehle har area page apna alag @id banata tha:
+         #localbusiness-kankarbagh, #localbusiness-boring-road, ...
+     152 page ka live crawl karne par mila:
+         85 alag LocalBusiness @id
+         ~84 alag business NAAM ("Aqua Perl — RO Service in Kankarbagh, Patna")
+         sabka rating ek hi: 5.0 / 68   (127 page par)
+     Google @id se nodes ko ek entity me merge karta hai. 85 alag @id =
+     Google ki nazar me ek hi pate aur ek hi phone par 85 alag business,
+     sabke 68 review. Isse entity resolution tootti hai aur "Patna RO
+     service" par kaun sa URL dikhe ye har crawl par badalta hai — wahi
+     rotation jo owner roz dekh raha tha.
+     Google ka apna niyam: ek business = ek entity = ek @id. Area ke liye
+     alag "business" nahi banta; area `areaServed` se batate hain (neeche
+     GeoCircle pehle se maujood hai).
+     Isliye ab @id, name aur url HAMESHA ek hi hain. `area` param sirf
+     backward-compatibility ke liye signature me hai — identity fields me
+     uska koi asar nahi.
+     🔴 name wahi string hai jo GBP me hai (constants.ts → BRAND.name +
+        " RO Service Patna"). NAP consistency ke liye ek hi string. */
+  void area;
   return {
     '@context': 'https://schema.org',
     '@type': ['LocalBusiness', 'HVACBusiness'],
-    '@id': `${BRAND.url}/#localbusiness${area ? `-${area.name.toLowerCase().replace(/\s+/g, '-')}` : ''}`,
-    name: label,
+    '@id': `${BRAND.url}/#localbusiness`,
+    name: `${BRAND.name} RO Service Patna`,
     image: `${BRAND.url}/banners/service-tech.png`,
     /* Must be a URL that actually resolves. This previously built
        /ro-service-{name}-patna by hand — a route shape that was abandoned
        during the Sep 2026 URL migration — so LocalBusiness.url pointed at a
        404 on all 55 area pages. Now it takes the caller's real path. */
-    url: area?.path ? `${BRAND.url}${area.path}` : `${BRAND.url}/service-patna`,
+    /* 🔴 Ek entity = ek canonical url. Pehle ye area ke path par ya
+       /service-patna par jaata tha — yaani homepage ka apna LocalBusiness
+       bhi keh raha tha "is business ka page /service-patna hai". Ab seedha
+       domain root, jo har page par ek jaisa hai. */
+    url: BRAND.url,
     telephone: `+91${CONTACT.primaryPhone}`,
     priceRange: '₹₹',
     currenciesAccepted: 'INR',
@@ -96,15 +121,20 @@ export function localBusinessSchema(
     address: {
       '@type': 'PostalAddress',
       ...(CONTACT.showStreetAddress ? { streetAddress: CONTACT.address.street } : {}),
-      addressLocality: area?.name ?? CONTACT.address.locality,
+      /* 🔴 Ek business = ek pata. Pehle area page par addressLocality
+         "Kankarbagh" aur geo bhi area ka hota tha — yaani ek hi @id wali
+         entity ke 83 alag pate aur 83 alag coordinates. Ab sabka ek hi
+         asli pata (Buddha Colony) aur ek hi geo. Area coverage neeche
+         `areaServed` GeoCircle se batayi jaati hai, jo sahi tareeka hai. */
+      addressLocality: CONTACT.address.locality,
       addressRegion: CONTACT.address.state,
-      postalCode: area?.pincodes?.[0] ?? CONTACT.address.pincode,
+      postalCode: CONTACT.address.pincode,
       addressCountry: 'IN',
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: area?.lat ?? CONTACT.geo.lat,
-      longitude: area?.lng ?? CONTACT.geo.lng,
+      latitude: CONTACT.geo.lat,
+      longitude: CONTACT.geo.lng,
     },
     areaServed: {
       '@type': 'GeoCircle',
@@ -114,7 +144,7 @@ export function localBusinessSchema(
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
-      opens: '00:00', closes: '23:59',
+      opens: '08:00', closes: '21:00',
     }],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -176,7 +206,7 @@ export function productSchema(p: {
       priceValidUntil: new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10),
       availability: p.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@type': 'Organization', name: BRAND.name },
+      seller: { '@type': 'Organization', '@id': `${BRAND.url}/#organization`, name: BRAND.name },
       shippingDetails: {
         '@type': 'OfferShippingDetails',
         shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'INR' },
@@ -277,9 +307,20 @@ export function serviceListSchema(
         name: it.name,
         url: it.url.startsWith('http') ? it.url : `${BRAND.url}${it.url}`,
         ...(it.description ? { description: it.description } : {}),
+        /* 🔴 ENTITY REFERENCE (deep audit, 17 Dec). Pehle yahan bina @id ka
+           ek alag LocalBusiness node banta tha, alag naam ke saath. 150-page
+           crawl me isi wajah se 4 alag business NAAM mile:
+               127×  Aqua Perl RO Service Patna   ← asli entity
+                83×  Aqua Perl                    ← bina @id ka stub
+                53×  Aqua Perl RO Service Centre  ← bina @id ka stub
+           Google JSON-LD nodes ko @id se jodta hai. Bina @id ke stub ek
+           naya, adhoora business ban jaata hai. Ab wahi @id aur wahi naam
+           hai, isliye sab ek hi entity me mil jaate hain. */
         provider: {
           '@type': 'LocalBusiness',
-          name: BRAND.legalName,
+          '@id': `${BRAND.url}/#localbusiness`,
+          name: `${BRAND.name} RO Service Patna`,
+          url: BRAND.url,
           telephone: `+91${CONTACT.primaryPhone}`,
         },
         areaServed: { '@type': 'City', name: 'Patna' },
@@ -500,7 +541,8 @@ export function articleSchema(a: {
       jobTitle: a.author.role,
       description: a.author.bio,
       url: `${BRAND.url}/about/${a.author.slug}`,
-      worksFor: { '@type': 'Organization', name: BRAND.legalName, url: BRAND.url },
+      /* 🔴 wahi ek @id — alag Organization node nahi banta */
+      worksFor: { '@type': 'Organization', '@id': `${BRAND.url}/#organization`, name: BRAND.name, url: BRAND.url },
       knowsAbout: [
         'RO water purifier repair',
         'Reverse osmosis membrane replacement',
@@ -516,7 +558,9 @@ export function articleSchema(a: {
     },
     publisher: {
       '@type': 'Organization',
-      name: BRAND.legalName,
+      /* 🔴 wahi ek @id aur wahi ek naam — alag publisher entity nahi banta */
+      '@id': `${BRAND.url}/#organization`,
+      name: BRAND.name,
       url: BRAND.url,
       logo: { '@type': 'ImageObject', url: `${BRAND.url}${BRAND.logoPng}` },
     },
@@ -540,7 +584,9 @@ export function personSchema(a: {
     telephone: `+91${CONTACT.primaryPhone}`,
     worksFor: {
       '@type': 'LocalBusiness',
-      name: BRAND.legalName,
+      /* 🔴 wahi ek @id aur wahi ek naam — upar provider wala comment dekhein */
+      '@id': `${BRAND.url}/#localbusiness`,
+      name: `${BRAND.name} RO Service Patna`,
       url: BRAND.url,
       telephone: `+91${CONTACT.primaryPhone}`,
       address: {

@@ -166,18 +166,19 @@ export function ctaTrustBadges(gbp: GbpValues = GBP_FALLBACK) {
  * countdown. Fake urgency is transparent to customers and, on repeat visits,
  * actively erodes the trust the rest of the page is building.
  *
- * Capacity assumption: 8 service slots a day, round the clock.
+ * Capacity assumption: 8 service slots a day, 8am–9pm.
  */
 export function getSlotAvailability(bookedToday: number) {
   const DAILY_CAPACITY = 8;
   const left = Math.max(0, DAILY_CAPACITY - bookedToday);
-  /* 30 Nov 2026 — service 24 ghante hai, isliye samay ka koi cutoff nahi.
-     Slot sirf tab khatam hote hain jab capacity bhar jaye. */
-  if (left === 0) {
+  const hour = new Date().getHours();
+
+  // Past 8pm there is no point promising a same-day slot.
+  if (hour >= 20 || left === 0) {
     return {
       available: false,
       slotsLeft: 0,
-      message: 'Aaj ke slot bhar gaye — agla slot kal ke liye',
+      message: 'Aaj ke slot bhar gaye — kal subah 8 baje se',
       urgent: false,
     };
   }

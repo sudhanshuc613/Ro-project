@@ -16,7 +16,13 @@ import ExtraKeywordBlock from '@/components/service/ExtraKeywordBlock';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: 'RO AMC Plans Patna @8969821440 — From ₹1,499/Yr',
+  /* 🔴 DE-OPTIMISED (deep audit) — /ro-amc-patna ke saath 50-50 ladai.
+     Site crawl: /amc-plans ko 397 internal link, /ro-amc-patna ko 352 —
+     dono ka title "RO AMC ... Patna ... ₹1,499". Dono ka intent ek.
+     Faisla: /ro-amc-patna = padhne wala AMC page (2,088 shabd),
+             /amc-plans   = sirf plan chunne/kharidne ka page (540 shabd).
+     Isliye yahan se "RO AMC Patna" keyword hataya gaya hai. */
+  title: 'AMC Plan Choose Karein — Patna',
   description:
     'RO Annual Maintenance Contract in Patna. Scheduled filter changes, priority service, discounted parts. Plans ₹1,499 to ₹4,499. Call 8969821440.',
   keywords: ['RO AMC Patna', 'water purifier AMC', 'RO annual maintenance Patna', 'RO service plan Patna'],
@@ -25,7 +31,7 @@ export const metadata: Metadata = {
      layout wala use karta tha jisme url = homepage aur koi image nahi thi.
      WhatsApp pe link bhejne par galat URL aur khaali card dikhta tha. */
   openGraph: {
-    title: 'RO AMC Plans Patna @8969821440 — From ₹1,499/Yr',
+    title: 'AMC Plan Choose Karein — Patna | Aqua Perl',
     description: 'Annual Maintenance Contract for your RO purifier in Patna. Scheduled filter changes, priority service, discounted parts.',
     url: `${BRAND.url}/amc-plans`,
     type: 'website',
@@ -142,8 +148,10 @@ export default async function AmcPlansPage() {
                 tha, yaani is page ke H1 me "Patna" keyword tha hi nahi.
                 Ye tab pakda gaya jab poore 133 pages ka sweep chalaya.
                 {' '} JSX whitespace-trim me bhi zinda rehta hai. Mat hatao. */}
+            {/* 🔴 H1 ab "plan chuno" wala — /ro-amc-patna ke H1
+                ("RO AMC in Patna") se takraata nahi. {' '} MAT HATAO. */}
             <h1 className="font-display text-3xl font-extrabold sm:text-4xl">
-              RO Annual Maintenance Plans in Patna{' '}
+              Apna AMC Plan Chuniye{' '}
               <span className="mt-2 block text-aqua-300">From ₹1,499/year</span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-navy-100">

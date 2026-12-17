@@ -340,7 +340,7 @@ async function main() {
       tertiaryPhone: '9534037266',
       whatsapp: '918969821440',
       email: 'support@rokadoctor.in',
-      hours: 'Open 24 hours',
+      hours: 'Mon–Sun 08:00–21:00',
     }, 'Public contact channels'],
     ['service', {
       visitCharge: 200,
@@ -391,9 +391,18 @@ async function main() {
        "ro service near me" (10 autocomplete variants, we rank for none), and
        /service-patna takes "water purifier repair" (rocareindia uses it 15x,
        we used it twice). Three pages, three queries, no internal fight. */
-    { path: '/', metaTitle: 'RO Service Near Me in Patna — ₹200 Visit, 90 Min',
-      metaDescription: 'RO service near me in Patna — technician at your door in 90 minutes, ₹200 visit charge, all brands, 30-day warranty. Call 8969821440.' },
-    { path: '/service-patna', metaTitle: 'Water Purifier Repair Patna — RO Service Centre',
+    /* 🔴 BADLA GAYA (deep audit, GSC data). Ye row CODE KE FALLBACK SE UPAR
+       hai — metadata.ts:36 me `row?.metaTitle || fallback.title`. Agar ye
+       purana reh jata to page.tsx me title badalne ka koi asar hi nahi hota.
+       Yahi wo chhupi hui jagah hai jahan title asli me set hota hai.
+       GSC: homepage ko "near me" family me 1,389 impression milte hain par
+       sirf 3 click (0.22% CTR) — poori site me sabse kharab. Jis page par
+       "near me" 0 baar hai (/service-patna) wo 15 click laata hai. */
+    { path: '/', metaTitle: 'Aqua Perl — RO Service in Patna · ₹200 Visit, 90 Min',
+      metaDescription: 'Patna me RO repair, installation aur AMC — ₹200 visit charge, 90 minute me technician, sab brand, 30-din warranty. Call 8969821440.' },
+    /* 🔴 Hub ka naam saaf: 83 area + 21 brand. Ye page GSC me "ro service
+       near me" family ka #1 click earner hai (457 impr / 15 click / 3.28%). */
+    { path: '/service-patna', metaTitle: 'Water Purifier Repair Patna — 83 Area, 21 Brand',
       metaDescription: 'Water purifier repair in Patna by a local RO service centre. ₹200 visit, same-day, genuine parts, 30-day warranty on the work. Call 8969821440.' },
   ];
   for (const pg of pages) {

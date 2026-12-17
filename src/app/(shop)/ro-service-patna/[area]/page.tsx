@@ -106,7 +106,7 @@ export function generateMetadata({ params }: { params: { area: string } }): Meta
       `RO service centre ${area.name}`,
       `water purifier service ${area.name}`,
       `RO installation ${area.name}`,
-      `RO technician near me ${area.name}`,
+      `RO technician ${area.name} Patna`,
       `Kent RO service ${area.name}`,
       `Aquaguard service ${area.name} Patna`,
       ...area.pincodes.map((p) => `RO service ${p}`),
@@ -177,7 +177,15 @@ export default async function AreaPage({ params }: { params: { area: string } })
           '@id': `${BRAND.url}${areaPath(area.slug)}/#service`,
           serviceType: `RO Water Purifier Repair in ${area.name}`,
           name: `RO Service in ${areaCityLabel(area.name)}`,
-          provider: { '@type': 'LocalBusiness', name: BRAND.name, telephone: `+91${CONTACT.primaryPhone}` },
+          /* 🔴 wahi ek @id, wahi ek naam — 83 area page par alag business
+             nahi banta. Area `areaServed` se batate hain, naye entity se nahi. */
+          provider: {
+            '@type': 'LocalBusiness',
+            '@id': `${BRAND.url}/#localbusiness`,
+            name: `${BRAND.name} RO Service Patna`,
+            url: BRAND.url,
+            telephone: `+91${CONTACT.primaryPhone}`,
+          },
           areaServed: {
             '@type': 'City',
             name: areaCityLabel(area.name),

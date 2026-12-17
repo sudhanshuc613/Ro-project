@@ -83,8 +83,18 @@ export default function NearMeLongTail(props: Props) {
         <div className="container mx-auto px-4">
           {/* 🔴 Heading aur pehli line DONO me area ka naam — isse har page
               par vaakya alag ho jaata hai aur duplicate-gate safe rehta hai. */}
+          {/* 🔴 BADLA GAYA (deep audit). Pehle yahan `RO Service Near
+              ${a}, Patna` tha. Usi page par NearMeResolver pehle se
+              `RO Service Near Me — ${a}, Patna` render karta hai — yaani ek
+              hi area page par do lagbhag ek jaisi near-me heading.
+              GSC: 22 alag URL ek hi "ro service near me" family par aate
+              hain. Ab area page par SIRF EK near-me heading bachi hai
+              (NearMeResolver wali, jisme area ka naam hai aur jise
+              verify-near-me.sh gate check karta hai). Yahan wali heading ab
+              asli faayda batati hai — ghar par service — aur usme bhi area
+              ka naam hai, isliye verify-area-depth ka duplicate gate safe. */}
           <Block
-            h2={`RO Service Near ${a}, Patna`}
+            h2={`${a} Me Ghar Par RO Service`}
             lines={[
               `${a} me ghar par hi service hoti hai.`,
               `Machine kahin le jaani nahi padti.`,
@@ -105,8 +115,14 @@ export default function NearMeLongTail(props: Props) {
         className="border-t border-navy-50 bg-sand-50/60 py-10"
       >
         <div className="container mx-auto px-4">
+          {/* 🔴 BADLA GAYA (deep audit). Pehle `${b} RO Service Near Me
+              — Patna`. GSC: 5 brand page milkar "ro service near me" family
+              me 2,305 impression le rahe the par sirf 12 click (0.52% CTR) —
+              wo generic query par aa rahe the jahan unka kaam hi nahi hai.
+              Brand page ka kaam "{brand} RO service Patna" hai. Heading me
+              ab brand + Patna hai, generic near-me nahi. */}
           <Block
-            h2={`${b} RO Service Near Me — Patna`}
+            h2={`${b} RO Service Patna — Ghar Par Hi`}
             lines={[
               `${b} ki machine ghar par hi theek hoti hai.`,
               `Hum ${b} ke authorised centre nahi hain.`,
@@ -126,7 +142,7 @@ export default function NearMeLongTail(props: Props) {
     >
       <div className="container mx-auto px-4">
         <Block
-          h2="Best RO Service Near Me — Patna Me Kaise Chunein"
+          h2="Best RO Service Patna — Kaise Chunein"
           lines={[
             'Teen cheez poochho, phir decide karo.',
             'Ek: asli pata hai ya sirf phone number?',
@@ -136,7 +152,7 @@ export default function NearMeLongTail(props: Props) {
           ]}
         />
         <Block
-          h2="RO Service Near Me Cost — Patna Ka Asli Rate"
+          h2="RO Service Cost Patna — Asli Rate"
           lines={[
             `Visit charge ₹${V}. Isme jaanch aur TDS test hai.`,
             'Kaam shuru karne se pehle likhit quote milta hai.',
@@ -146,7 +162,7 @@ export default function NearMeLongTail(props: Props) {
           ]}
         />
         <Block
-          h2="RO Service Near Me Home Service — Ghar Par Hi"
+          h2="RO Home Service Patna — Ghar Par Hi"
           lines={[
             'Poora kaam aapke ghar par hota hai.',
             'Machine deni nahi padti, utaarni nahi padti.',

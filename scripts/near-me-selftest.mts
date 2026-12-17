@@ -106,7 +106,13 @@ const b = patnaBounds();
 chk('bounds sahi kram me', String(b.minLat < b.maxLat && b.minLng < b.maxLng), 'true');
 const s = nearMeSentence(atKb[0]);
 chk('sentence me area ka naam', String(s.includes('Kankarbagh')), 'true');
-chk('sentence me near me', String(s.includes('near me')), 'true');
+/* 🔴 17 Dec 2026 — pehle ye check karta tha ki vaakya me "near me" ho.
+   Ab ulta hai. GSC ke 3-mahine ke data me jis page par ye phrase ek baar
+   bhi nahi tha wahi sabse zyada click la raha tha, aur 22 alag URL ek hi
+   "ro service near me" query par aapas me lad rahe the. Widget ka kaam
+   wahi hai — aapke sabse paas kaun hai — bas keyword hata diya gaya. */
+chk('sentence me "near me" NAHI', String(s.includes('near me')), 'false');
+chk('sentence me "sabse paas" hai', String(s.includes('sabse paas')), 'true');
 chk('sentence me responseMin', String(s.includes(String(atKb[0].area.responseMin))), 'true');
 
 console.log('');

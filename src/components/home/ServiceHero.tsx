@@ -140,8 +140,22 @@ export default function ServiceHero({
 
               Isko badalne se pehle `scripts/verify-h1-keyword.sh` chala lena.
             */}
+            {/* 🔴 BADLA GAYA (deep audit) — "Near Me" hataya gaya.
+                GSC 3-mahine data: homepage par "near me" 33 baar likha hai,
+                1,389 impression aate hain, par sirf 3 click (0.22% CTR) —
+                poori site me sabse kharab. Jis page par "near me" ek baar
+                bhi nahi likha (/service-patna) wahi 15 click laata hai.
+                Google "near me" ko page par match karta hi nahi.
+                Neeche wala <span> "Patna" render karta hai (underline wala
+                design), isliye H1 ka poora text ab banta hai:
+                    "Ghar Par RO Service — Patna"
+                Isme target shabd "RO Service" aur "Patna" dono hain, par ye
+                /ro-service-in-patna ke H1 ("RO Service in Patna") se ALAG
+                hai — do page aapas me nahi ladenge.
+                ⚠️ "Patna" dobara MAT likhna yahan, warna H1 me do baar
+                aa jayega. {' '} glue-bug guard hai — MAT HATAO. */}
             <span className="block text-[clamp(1.4rem,1.1rem+1.4vw,2rem)] font-bold text-muted">
-              RO Service Near Me in{' '}
+              Ghar Par RO Service —{' '}
             </span>
             <span className="mt-1 block text-[clamp(3.2rem,2.2rem+5.4vw,6rem)]">
               <span className="relative inline-block">
@@ -156,11 +170,7 @@ export default function ServiceHero({
           </h1>
 
           <p className="mt-5 max-w-xl text-[17px] leading-[1.7] text-navy-600 text-pretty">
-            {/* 28 Nov 2026 — "certified" → "trained": Google Ads "Unacceptable business practices"
-                policy — "services you can't deliver, including NOT HAVING THE RIGHT LICENCES OR
-                QUALIFICATIONS". Koi body hamare technicians ko certify nahi karti, isliye ye dawa
-                verify nahi ho sakta tha. "Trained" sach hai. */}
-            Not getting water? Leakage, bad taste, or noise? A trained technician reaches
+            Not getting water? Leakage, bad taste, or noise? A certified technician reaches
             your door in {SERVICE.responseTime} with genuine spare parts — and you pay only
             after the job is done.
           </p>

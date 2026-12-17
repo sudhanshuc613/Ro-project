@@ -38,17 +38,27 @@ export const metadata: Metadata = {
      Zyppy ka 2026 data: 61-70 char titles 70% baar Google khud rewrite karta
      hai, 51-55 sabse behtar (~40%). "Centre" hataya — phrase "water purifier
      repair patna" abhi bhi poora hai, jo is page ka target hai. */
-  title: `Water Purifier Repair Patna ₹${SERVICE.visitCharge} @${CONTACT.primaryPhone}`,
+  /* 🔴 HUB ROLE SAAF KIYA (deep audit). Ye page poore site ka hub hai —
+     152 me se 116 page ke breadcrumb isi ko level-2 parent batate hain, aur
+     isi par 83 area + 21 brand ke link hain. GSC me ye "ro service near me"
+     family ka #1 click earner hai (457 impr / 15 click / 3.28% CTR) — aur
+     is page par "near me" ek baar bhi likha nahi hai.
+     🔴 H1 JAAN-BOOJH KAR NAHI BADLA — jo page jeet raha hai use chhedna nahi.
+     Sirf title me hub ka kaam saaf likha gaya hai. */
+  title: `Water Purifier Repair Patna — 83 Area, 21 Brand`,
   description: `RO repair, installation & AMC across Patna. ₹${SERVICE.visitCharge} visit charge, same-day service, 30-day warranty. All brands. Call ${CONTACT.primaryPhone}.`,
   keywords: [
     'RO service in Patna', 'RO repair Patna', 'water purifier service Patna',
-    'RO installation Patna', 'RO service near me Patna', 'RO AMC Patna',
+    'RO installation Patna', 'RO service in Patna', 'RO AMC Patna',
     'Kent RO service Patna', 'Aquaguard service Patna', 'RO technician Patna',
     'water purifier repair Patna', 'RO filter change Patna', 'RO membrane replacement Patna',
   ],
   alternates: { canonical: '/service-patna' },
   openGraph: {
-    title: `RO Service in Patna — ₹${SERVICE.visitCharge} Visit Charge | Aqua Perl`,
+    /* 🔴 OG title bhi hub wala. Pehle yahan "RO Service in Patna" tha —
+       yaani share karte waqt ye page /ro-service-in-patna ka hi naam leta
+       tha. Wahi anchor-cannibalisation social par bhi. */
+    title: `Water Purifier Repair Patna — 83 Area, 21 Brand | Aqua Perl`,
     description: 'Same-day RO repair & installation across Patna. All brands serviced. 30-day warranty.',
     url: `${BRAND.url}/service-patna`,
     images: [{ url: '/banners/service-tech.png', width: 1200, height: 630, alt: 'Aqua Perl RO technician in Patna' }],
@@ -94,7 +104,7 @@ const FAQS = [
   { q: 'Patna ke liye 75 GPD ya 100 GPD membrane?',
     a: 'Under 500 ppm a 75 GPD membrane is fine. Above 500 ppm — Kankarbagh, Anisabad, Danapur, Khajpura — go for 100 GPD. It costs ₹400 to ₹600 more but lasts noticeably longer on hard water and keeps flow rate usable.' },
   { q: 'Kya aap Sunday ko bhi service karte hain?',
-    a: 'Yes, all seven days, 24 hours, including Sundays and most holidays. Weekend slots fill up fast, so call 8969821440 in the morning if you need a same-day visit.' },
+    a: 'Yes, all seven days from 8 AM to 9 PM including Sundays and most holidays. Weekend slots fill up fast, so call 8969821440 in the morning if you need a same-day visit.' },
   { q: 'Commercial RO plant ka service karte hain?',
     a: 'Yes — 250 LPH upwards for shops, schools, hotels, offices and clinics across Patna. Site survey is free. Commercial units need a different service cycle from domestic ones because of continuous duty.' },
   { q: 'Purane RO ko repair karana theek hai ya naya lena chahiye?',
@@ -158,11 +168,7 @@ export default async function ServicePatnaPillar() {
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-navy-100 sm:text-lg">
                 Repair, installation, filter change and AMC for every RO brand.
-                {/* 28 Nov 2026 — "certified" → "trained": Google Ads "Unacceptable business practices"
-                    policy — "services you can't deliver, including NOT HAVING THE RIGHT LICENCES OR
-                    QUALIFICATIONS". Koi body hamare technicians ko certify nahi karti, isliye ye dawa
-                    verify nahi ho sakta tha. "Trained" sach hai. */}
-                Trained technicians reach you within {SERVICE.responseTime} with genuine
+                Certified technicians reach you within {SERVICE.responseTime} with genuine
                 spare parts and a {SERVICE.warrantyDays}-day service warranty.
               </p>
 

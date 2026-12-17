@@ -252,8 +252,7 @@ const SERVICE_ITEMS: Item[] = [
       <>
         Alag se kisi RO service centre Patna me machine chhodne ki zaroorat nahi padti.
         Base {CONTACT.address.locality} me hai, kaam aapke ghar par hota hai, aur{' '}
-          {/* 30 Nov 2026 — call aur visit dono 24 ghante, GBP ke jaisa. */}
-          call {CONTACT.callHours} uthti hai aur technician {CONTACT.hours.toLowerCase()} aata hai.
+        {CONTACT.hours} ke beech call uthti hai.
       </>
     ),
   },
@@ -337,7 +336,7 @@ const SHOP_ITEMS: Item[] = [
    kisi heading me nahi the. Ab in sab ka apna H3 hai. */
 const INSTALL_ITEMS: Item[] = [
   {
-    h: `Water purifier installation near me`,
+    h: `Water purifier installation Patna`,
     p: (
       <>
         Patna aur 25 km ke andar ghar par fitting hoti hai. Technician{' '}

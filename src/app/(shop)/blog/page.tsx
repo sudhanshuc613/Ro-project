@@ -57,7 +57,8 @@ export default function BlogIndex() {
           name: 'Aqua Perl RO Guide',
           description: 'RO water purifier guides written from real Patna service data.',
           url: `${BRAND.url}/blog`,
-          publisher: { '@type': 'Organization', name: BRAND.legalName, url: BRAND.url },
+          /* 🔴 wahi ek @id — alag publisher entity nahi banti */
+          publisher: { '@type': 'Organization', '@id': `${BRAND.url}/#organization`, name: BRAND.name, url: BRAND.url },
           blogPost: posts.map((p) => ({
             '@type': 'BlogPosting',
             headline: p.title,

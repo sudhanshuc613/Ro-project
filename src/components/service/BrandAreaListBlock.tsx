@@ -125,7 +125,7 @@ export default function BrandAreaListBlock({
 
       <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <h3 className="text-base font-bold text-navy-900">
-          {B} RO repair near me — Patna ke ilaake
+          {B} RO repair — Patna ke ilaake
         </h3>
         <div className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.slice(2).map((a) => (

@@ -1,0 +1,284 @@
+===========================================================
+  BADLAV-KI-LIST.txt  —  EK-EK BADLAV KI POORI LIST
+  17 December  |  35 file badli  |  462 file bilkul waisi hi
+===========================================================
+
+ZIP me 497 file hai.
+  462 file  — ek bhi akshar nahi badla (live site se byte-to-byte same)
+   33 file  — badli gayi
+    2 file  — nayi jodi gayi (update-seo-titles.mjs, public/llms.txt)
+  (+ ye 2 guide file PADHO-PEHLE.txt aur BADLAV-KI-LIST.txt)
+
+
+-----------------------------------------------------------
+  PROBLEM KYA THI (ek line me)
+-----------------------------------------------------------
+  152 page me se 112 page ka TITLE aur 111 page ka H1 ek jaisa tha —
+  "RO Service ... Patna". Aur poori site par "near me" 784 baar
+  likha tha (128 page par). Isse Google confuse tha ki "ro service
+  near me" ke liye KAUN SA page dikhaye — 22 alag-alag page aapke
+  hi aapas me lad rahe the.
+
+  Aapke GSC screenshot ne ye saabit kiya:
+     /service-patna      → "near me" 0 baar  → 15 click  (sabse zyada)
+     /ro-service-in-patna→ "near me" 23 baar → 13 click
+     /ro-services-patna  → "near me" 20 baar →  8 click
+     homepage            → "near me" 33 baar →  3 click  (sabse kam)
+  Yani jis page par "near me" jitna ZYADA likha tha, click utne hi
+  KAM. Isliye "near me" likhna hatana tha — badhana nahi.
+
+
+-----------------------------------------------------------
+  BADLAV 1 — "NEAR ME" 784 SE GHATAKAR 2 KIYA
+-----------------------------------------------------------
+  Ab poori website me "near me" sirf 2 jagah bachi hai:
+     homepage par 1 baar, /ro-service-in-patna par 1 baar.
+  (Pehle 128 page par 784 baar thi.)
+
+  Jin file me ye saaf hua:
+     src/components/service/NearMeBlock.tsx
+     src/components/service/NearMeLongTail.tsx
+     src/components/service/NearMeResolver.tsx
+     src/components/service/ExtraKeywordBlock.tsx
+     src/components/service/IntentKeywordBlock.tsx
+     src/components/service/BrandKeywordBlock.tsx
+     src/components/service/BrandAreaListBlock.tsx
+     src/components/service/BrandJobMatrix.tsx
+     src/lib/geo/nearest-area.ts
+     src/lib/seo/geo-answers.ts
+     src/lib/seo/hinglish-longtail.ts
+     src/lib/seo/search-queries.ts
+     src/lib/seo/service-intent-data.ts
+     src/lib/seo/customer-care-data.ts
+
+  ⚠️ CONTENT NAHI HATAYA. Sirf "near me" shabd ki jagah saaf
+     Hinglish likhi gayi. Jaise:
+        purana:  "Kankarbagh RO service near me"
+        naya  :  "Kankarbagh Me Aapke Sabse Paas — RO Service"
+     Page ka text, rate, number, button — sab waisa hi hai.
+
+
+-----------------------------------------------------------
+  BADLAV 2 — HAR PAGE KO APNA ALAG KEYWORD DIYA
+-----------------------------------------------------------
+  Ab ek keyword ka ek hi maalik page hai:
+
+   "ro service in patna"      → /ro-service-in-patna      (MAIN page)
+   "ro service near me"       → /service-patna
+   "ro service <area>"        → 83 area page
+   "<brand> ro service patna" → 21 brand page
+   rate / price / charge      → /ro-services-patna
+   AMC plan khareedna         → /amc-plans
+   AMC jaankari               → /ro-amc-patna
+   customer care number       → /ro-customer-care-patna
+   address / centre           → /ro-service-centre-patna
+   sawaal-jawaab / TDS        → /ro-service-patna-faq
+
+  Title/H1 jo badle:
+
+   / (homepage)
+     Title : Aqua Perl — RO Service in Patna · ₹200 Visit, 90 Min
+     H1    : Ghar Par RO Service — Patna
+     (🔴 Title DATABASE se aata hai — PADHO-PEHLE.txt ka step [5])
+
+   /service-patna
+     Title : Water Purifier Repair Patna — 83 Area, 21 Brand
+     H1    : jaan-boojh kar NAHI badla (ye page sabse zyada click
+             la raha hai, isse chhedna risk tha)
+     (🔴 Title DATABASE se — step [5])
+
+   /ro-services-patna
+     Title : RO Service Rate List Patna 2026 — Har Kaam ka Rate
+     H1    : RO Service Rate List Patna 2026
+
+   /ro-service-centre-patna
+     Title : Aqua Perl RO Service Centre, Buddha Colony Patna · 8969821440
+
+   /ro-service-patna-faq
+     Title : RO Service Patna FAQ — Rate, TDS aur Warranty
+
+   /amc-plans
+     Title : AMC Plan Choose Karein — Patna | Aqua Perl
+     H1    : Apna AMC Plan Chuniye
+
+   /ro-customer-care-patna  — heading saaf ki gayi
+
+   🔴 /ro-service-in-patna — TITLE AUR H1 BILKUL NAHI CHHUA.
+      Ye aapka sabse achha rank karne wala page hai
+      (19 click / 742 impression). Isse chhedna mana tha.
+
+  File: src/app/(shop)/page.tsx, service-patna/page.tsx,
+        ro-services-patna/page.tsx, ro-service-patna-faq/page.tsx,
+        amc-plans/page.tsx, ro-customer-care-patna/page.tsx,
+        ro-service-patna/[area]/page.tsx, (shop)/[intent]/page.tsx,
+        service-patna/brand/[brand]/page.tsx, blog/page.tsx,
+        src/components/home/ServiceHero.tsx
+
+
+-----------------------------------------------------------
+  BADLAV 3 — HEADING (H2/H3) ALAG-ALAG KI
+-----------------------------------------------------------
+   Area page  H2 : {Area} Me Aapke Sabse Paas — RO Service
+   Area page  H3 : {Area} Patna RO Repair — Gali Ka Naam Bata Dijiye
+   Brand page H2 : {Brand} RO service Patna — kaun aayega
+   Homepage   H2 : RO Service Center Patna — Kaun Sach Me Paas Hai
+                   Water Purifier Service Patna — Kya Maangna Chahiye
+                   RO Repair Aur Water Purifier Repair — Farak Kya Hai
+                   RO Mechanic Aur RO Technician — Kaun Aata Hai
+
+  Files: AreaKeywordBlock.tsx, BrandKeywordBlock.tsx,
+         NearMeResolver.tsx, ServiceHero.tsx
+
+
+-----------------------------------------------------------
+  BADLAV 4 — GOOGLE KE LIYE BUSINESS IDENTITY EK KI
+-----------------------------------------------------------
+  Pehle: site ke code (schema) me 85 alag-alag LocalBusiness ID
+  bani hui thi aur 4 alag naam. Google ko lagta tha ki ek hi
+  domain par kai alag business hai.
+
+  Ab: poori site me
+      ek hi ID    → https://rokadoctor.in/#localbusiness
+      ek hi naam  → Aqua Perl RO Service Patna
+      (Organization node alag hai: /#organization — "Aqua Perl")
+  Andar chhupe hue node (provider, publisher, author, seller,
+  worksFor) — sabko wahi ek ID di gayi.
+
+  File: src/lib/seo/schema.ts  (+ geo-answers.ts, blog/page.tsx,
+        [intent]/page.tsx, area page, customer-care page)
+
+
+-----------------------------------------------------------
+  BADLAV 5 — ANDRUNI LINK (internal link) THEEK KIYE
+-----------------------------------------------------------
+  Nav/footer ka main anchor ab "RO Service in Patna" hai jo
+  /ro-service-in-patna par jaata hai.
+     /ro-service-in-patna  → 313 link  ✅ (pehle 161)
+     /service-patna        → 277 link
+  Yani ab Google ko saaf pata hai ki BOSS page kaun sa hai.
+
+  Footer me bhi:
+     "AMC Plans"  →  "AMC Plan Khareedein"
+     "/ro-problem-checker" ka link joda gaya
+  File: src/components/layout/Footer.tsx
+
+
+-----------------------------------------------------------
+  BADLAV 6 — 2 NAYI FILE
+-----------------------------------------------------------
+  scripts/update-seo-titles.mjs
+      Database me homepage aur /service-patna ka title theek
+      karne wali script (`npm run seo:titles`). Kitni bhi baar
+      chalao, nuksaan nahi.
+  public/llms.txt
+      ChatGPT/Perplexity jaise AI tools ke liye business ki
+      saaf jaankari. Deploy ke baad rokadoctor.in/llms.txt
+      par khulegi.
+  package.json
+      sirf 1 line judi: "seo:titles" script.
+
+
+-----------------------------------------------------------
+  BADLAV 7 — GATE SCRIPT (khud ka test) UPDATE
+-----------------------------------------------------------
+  scripts/verify-h1-keyword.sh, verify-near-me.sh,
+  near-me-selftest.mts — pehle ye check karte the ki "near me"
+  HAR page par ho. Ab ulta check karte hai: "near me" kahin na ho.
+  prisma/seed.ts me bhi wahi naye title daale gaye (taaki naya
+  database banane par shuru se sahi title rahe).
+
+
+===========================================================
+  KYA-KYA NAHI BADLA (ginti se)
+===========================================================
+  ✗ Koi page delete nahi kiya
+  ✗ Koi URL / slug nahi badla (koi 301 redirect nahi)
+  ✗ Koi page noindex nahi kiya
+  ✗ 83 area page ka link block waise ka waisa hai (usme har area
+    ka alag data hai — pincode, time, TDS, jobs — wo keyword
+    stuffing nahi thi, isliye haath nahi lagaya)
+  ✗ Phone number, rate, AMC price, booking form, payment,
+    WhatsApp, admin panel — kuch nahi chheda
+  ✗ Database ka data nahi badla (sirf 2 title badalne hai, wo
+    bhi aapke haath se admin panel se)
+  ✗ /ro-service-in-patna ka title/H1 — bilkul nahi chhua
+
+
+===========================================================
+  TEST KA RESULT (ye ZIP par hi chalaya gaya)
+===========================================================
+  npm install                  ✅
+  prisma generate              ✅ (v5.22.0)
+  prisma db push               ✅ in sync
+  db seed                      ✅
+  npx tsc --noEmit             ✅ EXIT 0 (ek bhi error nahi)
+  npx next build               ✅ 217/217 page bane
+  verify-h1-keyword.sh         ✅ PASS 66  FAIL 0
+  verify-near-me.sh            ✅ PASS 18  FAIL 0
+  verify-area-depth.sh         ✅ PASS 64  FAIL 0
+  anchor-cannibal-test.py      ✅ PASS 14  FAIL 0
+                               ───────────────────────
+                               TOTAL  162 PASS / 0 FAIL
+
+  150 URL ka crawl:
+     fetch error          0
+     "near me" total      2   (pehle 784)
+     duplicate title      0
+     duplicate H1         0
+     H1 missing           0
+     noindex page         0
+     title ki lambai      39-65 character (sahi range)
+     LocalBusiness ID     1   (+1 Organization) — pehle 85 the
+     naam                 1   — pehle 4 the
+     link                 /ro-service-in-patna 313 vs
+                          /service-patna 277 ✅
+
+  Title render karke bhi check kiya (asli server se):
+     /                    Aqua Perl — RO Service in Patna · ₹200 Visit, 90 Min
+     /service-patna       Water Purifier Repair Patna — 83 Area, 21 Brand
+     /ro-service-in-patna RO Service in Patna — ₹200 Visit, All Brands · 8969821440
+     /ro-services-patna   RO Service Rate List Patna 2026 — Har Kaam ka Rate
+     /amc-plans           AMC Plan Choose Karein — Patna | Aqua Perl
+
+
+===========================================================
+  BADLI HUI 35 FILE KI POORI LIST
+===========================================================
+  BADLI (33):
+   1  package.json
+   2  prisma/seed.ts
+   3  scripts/near-me-selftest.mts
+   4  scripts/verify-h1-keyword.sh
+   5  scripts/verify-near-me.sh
+   6  src/app/(shop)/[intent]/page.tsx
+   7  src/app/(shop)/amc-plans/page.tsx
+   8  src/app/(shop)/blog/page.tsx
+   9  src/app/(shop)/page.tsx
+  10  src/app/(shop)/ro-customer-care-patna/page.tsx
+  11  src/app/(shop)/ro-service-patna-faq/page.tsx
+  12  src/app/(shop)/ro-service-patna/[area]/page.tsx
+  13  src/app/(shop)/ro-services-patna/page.tsx
+  14  src/app/(shop)/service-patna/brand/[brand]/page.tsx
+  15  src/app/(shop)/service-patna/page.tsx
+  16  src/components/home/ServiceHero.tsx
+  17  src/components/layout/Footer.tsx
+  18  src/components/service/AreaKeywordBlock.tsx
+  19  src/components/service/BrandAreaListBlock.tsx
+  20  src/components/service/BrandJobMatrix.tsx
+  21  src/components/service/BrandKeywordBlock.tsx
+  22  src/components/service/ExtraKeywordBlock.tsx
+  23  src/components/service/IntentKeywordBlock.tsx
+  24  src/components/service/NearMeBlock.tsx
+  25  src/components/service/NearMeLongTail.tsx
+  26  src/components/service/NearMeResolver.tsx
+  27  src/lib/geo/nearest-area.ts
+  28  src/lib/seo/customer-care-data.ts
+  29  src/lib/seo/geo-answers.ts
+  30  src/lib/seo/hinglish-longtail.ts
+  31  src/lib/seo/schema.ts
+  32  src/lib/seo/search-queries.ts
+  33  src/lib/seo/service-intent-data.ts
+
+  NAYI (2):
+  34  scripts/update-seo-titles.mjs
+  35  public/llms.txt

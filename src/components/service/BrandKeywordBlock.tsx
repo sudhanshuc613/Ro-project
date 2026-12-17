@@ -104,7 +104,7 @@ const EXTRA_PHRASES: Record<string, { q: string; a: string }[]> = {
       a: 'Naya plant lagwana ho to pehle raw water ka TDS aur hardness naapte hain, tab capacity tay hoti hai. Bina test ke capacity batane wale se bach kar rehna.',
     },
     {
-      q: 'Commercial RO plant near me',
+      q: 'Commercial RO plant Patna',
       a: 'Patna aur 25 km ke andar ke commercial site cover hote hain. Plant band ho to turant call karo, production rukne ka nuksan service se bada hota hai.',
     },
   ],
@@ -130,7 +130,7 @@ const EXTRA_PHRASES: Record<string, { q: string; a: string }[]> = {
       a: 'Nayi assembled machine lagwani ho ya purani shift karwani ho, dono hota hai. Fitting ke baad input aur output dono ka TDS naap kar bill par likh dete hain.',
     },
     {
-      q: 'Local RO service near me',
+      q: 'Local RO service Patna',
       a: 'Dukaan se lagwayi hui machine ki warranty khatam ho gayi ho to bhi hum dekh lete hain — machine kis dukaan se li hai, isse koi farak nahi padta.',
     },
   ],
@@ -360,22 +360,28 @@ export default function BrandKeywordBlock({ brand }: { brand: BrandServiceConten
       {/* ─── 5. near-me line ─── */}
       <div className="mt-6 rounded-2xl bg-navy-900 p-6 text-white">
         <h3 className="text-lg font-bold">
-          {B} RO service near me — Patna me kaun aayega
+          {B} RO service Patna — kaun aayega
         </h3>
+        {/* 🔴 BADLA GAYA (deep audit). Pehle "{B} service centre near me ·
+            {B} RO repair near me" — do near-me variant ek line me, 21 brand
+            page par. GSC: 5 brand page milkar "ro service near me" family me
+            2,305 impression le rahe the par sirf 12 click (0.52% CTR) — wo
+            generic query par aa rahe the jahan unka kaam hi nahi hai. Ab
+            heading brand + Patna + asli kaam batati hai. */}
         <h4 className="mt-1 text-sm font-semibold text-aqua-200">
-          {B} service centre near me · {B} RO repair near me
+          {B} service centre Patna · {B} RO repair Patna
         </h4>
         <p className="mt-2 text-sm leading-relaxed text-aqua-50">
           {topIssue ? (
             <>
-              &ldquo;{B} RO service near me&rdquo; Patna se search karne par aap hum tak
+              &ldquo;{B} RO service Patna&rdquo; search karne par aap hum tak
               pahunchte hain. Is brand par sabse zyada {topIssue.issue.toLowerCase()} ka
               kaam aata hai ({topIssue.typicalCost}), aur technician{' '}
               {SERVICE.responseTime} me pahunchne ki koshish karta hai.
             </>
           ) : (
             <>
-              &ldquo;{B} RO service near me&rdquo; search karne par hum tak pahunchte ho.
+              &ldquo;{B} RO service Patna&rdquo; search karne par hum tak pahunchte ho.
               Technician {SERVICE.responseTime} me pahunchta hai.
             </>
           )}

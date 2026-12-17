@@ -95,7 +95,7 @@ export function generateMetadata({ params }: { params: { brand: string } }): Met
     keywords: [
       `${short} RO service Patna`,
       `${short} water purifier repair Patna`,
-      `${short} RO service centre near me`,
+      `${short} RO service centre Patna`,
       `${short} RO customer care Patna`,
       `${short} filter replacement Patna`,
       ...brand.popularModels.map((m) => `${m} service Patna`),

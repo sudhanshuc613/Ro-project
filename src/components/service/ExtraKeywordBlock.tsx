@@ -80,7 +80,7 @@ const HINGLISH: Item[] = [
     ),
   },
   {
-    h: 'RO thik karne wala near me — kaise parkhein',
+    h: 'RO thik karne wala Patna — kaise parkhein',
     p: (
       <>
         Teen cheez poochho: TDS test shaamil hai? Purana nikala hua part dikhaoge? Bill
@@ -99,7 +99,7 @@ const HINGLISH: Item[] = [
     ),
   },
   {
-    h: 'Water purifier wala near me — rate pehle',
+    h: 'Water purifier wala Patna — rate pehle',
     p: (
       <>
         Machine kholne se pehle rate bata diya jaata hai. Filter ₹350 – ₹900, SMPS
@@ -127,13 +127,9 @@ const URGENT: Item[] = [
     h: '24 hour RO service Patna — sach kya hai',
     p: (
       <>
-          {/* 30 Nov 2026 — hours wapas 24 ghante, GBP ke jaisa. Heading me
-              "24 hour" keyword wahi query hai jo log search karte hain. */}
-          Call aur WhatsApp {CONTACT.callHours} uthti hai — raat ko bhi. Technician bhi
-          {' '}{CONTACT.hours.toLowerCase()} available rehta hai, saaton din. Raat me
-          emergency ho — RO se paani band, leak, ya motor ki awaaz — to turant call
-          kijiye, booking usi waqt lag jaati hai. Jo &ldquo;24 hour service&rdquo; likhte
-          hain unme se zyadatar raat 11 baje nahi uthate — hamara number uthta hai.
+        Call {CONTACT.hours} ke beech uthti hai. Raat me message chhod do, subah sabse
+        pehle aapka number lagta hai. Jo &ldquo;24 hour&rdquo; likhte hain unme se
+        zyadatar raat 11 baje nahi uthate — hum jhooth nahi bolte.
       </>
     ),
   },
@@ -165,7 +161,7 @@ const URGENT: Item[] = [
     ),
   },
   {
-    h: 'Urgent RO repair near me — kya taiyaar rakhein',
+    h: 'Urgent RO repair Patna — kya taiyaar rakhein',
     p: (
       <>
         Call par machine ka brand, kitna purana hai, aur kya dikkat hai — teen baat bata
@@ -184,7 +180,7 @@ const URGENT: Item[] = [
     ),
   },
   {
-    h: 'RO service today near me — abhi call karo',
+    h: 'RO service aaj hi Patna — abhi call karo',
     p: (
       <>
         <a href={CONTACT.primaryTel} className="font-bold text-aqua-700 underline">
@@ -202,7 +198,7 @@ const URGENT: Item[] = [
 
 const SHOP: Item[] = [
   {
-    h: 'RO shop near me — Patna me dukaan',
+    h: 'RO shop Patna — hamari dukaan kahan hai',
     p: (
       <>
         Buddha Colony me base hai, par machine ya part lene aane ki zaroorat nahi — ghar
@@ -211,7 +207,7 @@ const SHOP: Item[] = [
     ),
   },
   {
-    h: 'Water purifier shop near me — nayi machine',
+    h: 'Water purifier shop Patna — nayi machine',
     p: (
       <>
         Domestic 7L se 12L tak aur commercial 25 LPH se 1000+ LPH tak. Lene se pehle
@@ -220,7 +216,7 @@ const SHOP: Item[] = [
     ),
   },
   {
-    h: 'RO parts near me — kaun sa part milta hai',
+    h: 'RO parts Patna — kaun sa part milta hai',
     p: (
       <>
         Sediment, carbon, membrane, SMPS, booster pump, solenoid, float valve, housing,
@@ -247,7 +243,7 @@ const SHOP: Item[] = [
     ),
   },
   {
-    h: 'Water purifier dealer near me — Patna',
+    h: 'Water purifier dealer Patna — kaun hai',
     p: (
       <>
         Machine, parts aur fitting teeno ek hi jagah. Dealer badalne par warranty ka
@@ -256,7 +252,7 @@ const SHOP: Item[] = [
     ),
   },
   {
-    h: 'RO repair shop near me — ghar par hi theek',
+    h: 'RO repair shop Patna — ghar par hi theek',
     p: (
       <>
         Machine utha kar dukaan le jaane ki zaroorat nahi. 10 me se 9 kaam ghar par hi ho
@@ -296,7 +292,7 @@ const COMMERCIAL: Item[] = [
     ),
   },
   {
-    h: 'RO plant repair near me — kya kharab hota hai',
+    h: 'RO plant repair Patna — kya kharab hota hai',
     p: (
       <>
         Sabse aam: high-pressure pump, pressure switch, dosing pump, solenoid aur
@@ -308,7 +304,7 @@ const COMMERCIAL: Item[] = [
 
 const AMC: Item[] = [
   {
-    h: 'Water purifier AMC near me — Patna',
+    h: 'Water purifier AMC Patna — kya milta hai',
     p: (
       <>
         Saal bhar ka plan jisme tay visit aur filter shaamil hain. Patna ke 400–1200 TDS

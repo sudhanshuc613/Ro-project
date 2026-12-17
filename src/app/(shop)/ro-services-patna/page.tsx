@@ -54,7 +54,6 @@ import { getSiteImages, getGbpSettings } from '@/lib/settings';
    exact phrase kahin nahi tha (rate card / visit charge / pump repair wala
    cluster). Naya block, purana kuch nahi badla. */
 import ServiceRateCard from '@/components/service/ServiceRateCard';
-import NearMeBlock from '@/components/service/NearMeBlock';
 /* 12 Oct 2026 — live naap: 94 keyword me se 31 sirf body me the, heading me
    nahi. Google heading ko zyada weight deta hai. Naya block, purana kuch
    nahi badla. */
@@ -70,17 +69,23 @@ import HinglishQueryBlock from '@/components/service/HinglishQueryBlock';
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: `RO Services in Patna ₹${SERVICE.visitCharge} @${CONTACT.primaryPhone}`,
+  /* 🔴 RATE CARD (deep audit): is page ka content hai hi rate list —
+     "Every RO job in Patna with its real 2026 rate". Par naam "RO Services
+     in Patna" tha, jo /ro-service-in-patna ("RO Service in Patna") aur
+     homepage dono se ladta tha. GSC: is page ko near-me family me 323
+     impression / 8 click milte hain, yaani ye kaam ka page hai — bas iska
+     naam uske kaam se match nahi karta tha. Ab naam = kaam. */
+  title: `RO Service Rate List Patna 2026 — Har Kaam ka Rate`,
   description:
     `Every RO job in Patna with its real 2026 rate — repair, installation, filter change, membrane, AMC, commercial plants. ₹${SERVICE.visitCharge} visit. Call ${CONTACT.primaryPhone}.`,
   keywords: [
     'ro services patna', 'ro service list patna', 'ro service rate patna',
     'water purifier services patna', 'ro repair installation amc patna',
-    'ro service charges patna', 'ro service near me patna',
+    'ro service charges patna', 'ro service rate patna',
   ],
   alternates: { canonical: '/ro-services-patna' },
   openGraph: {
-    title: `RO Services in Patna — All Jobs & Rates | ${BRAND.name}`,
+    title: `RO Service Rate List Patna 2026 — Har Kaam ka Rate | ${BRAND.name}`,
     description: 'Repair, installation, filter change, membrane, AMC and commercial plant service — with real Patna rates.',
     url: `${BRAND.url}/ro-services-patna`,
     type: 'website',
@@ -116,7 +121,7 @@ const HUB_FAQS = [
   },
   {
     q: 'How fast can someone reach me in Patna?',
-    a: `Same day for calls before 5 PM, typically ${SERVICE.responseTime}, and faster in Kankarbagh, Boring Road and Rajendra Nagar where technicians are stationed. We work all seven days, 24 hours. Commercial plant breakdowns are prioritised over domestic calls because the cost of downtime is different.`,
+    a: `Same day for calls before 5 PM, typically ${SERVICE.responseTime}, and faster in Kankarbagh, Boring Road and Rajendra Nagar where technicians are stationed. We work all seven days, 8 AM to 9 PM. Commercial plant breakdowns are prioritised over domestic calls because the cost of downtime is different.`,
   },
   {
     q: 'Is there a warranty on any of this?',
@@ -180,8 +185,11 @@ export default async function ServiceHubPage() {
               <p className="text-sm font-bold uppercase tracking-wider text-aqua-300">
                 Best RO Service in Patna
               </p>
+              {/* 🔴 H1 ab page ke asli kaam par — rate list. Pehle
+                  "RO Services in Patna" tha jo /ro-service-in-patna ke
+                  H1 "RO Service in Patna" se takraata tha. */}
               <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight md:text-5xl">
-                RO Services in Patna
+                RO Service Rate List Patna 2026
               </h1>
               <p className="mt-3 text-lg font-semibold text-aqua-200">
                 Har kaam, uska asli rate · ₹{SERVICE.visitCharge} visit charge
@@ -426,7 +434,16 @@ export default async function ServiceHubPage() {
 
         <ServiceRateCard />
 
-        <NearMeBlock />
+        {/* 🔴 HATAYA GAYA (deep audit) — generic "near me" block.
+            GSC 3-mahine data: 22 alag URL ek hi "ro service near me"
+            family par aate hain. Brand+homepage milkar 73% impression
+            le rahe hain par sirf 29% click — kyunki generic near-me
+            heading har page par chipki hui thi. Google "near me" ko
+            page par match karta hi nahi (wo use hata kar searcher ki
+            location daalta hai), isliye ye block yahan sirf doosre
+            page se ladta tha. Ab ye block SIRF homepage par hai.
+            Component file delete nahi ki gayi — sirf yahan render
+            band kiya gaya hai, taaki wapas lagana ek line ka kaam ho. */}
 
         <IntentKeywordBlock variant="service" />
 

@@ -37,10 +37,10 @@ import ShopStrip from '@/components/home/ShopStrip';
 import FaqAccordion from '@/components/home/FaqAccordion';
 import SearchAnswers from '@/components/home/SearchAnswers';
 import NearMeBlock from '@/components/service/NearMeBlock';
-/* 🔴 3 Nov 2026 — Google ke apne "People also search for" se nikli
-   long-tail near-me query. Teen par hamara koi page tha hi nahi.
-   Dekho: src/components/service/NearMeLongTail.tsx */
-import NearMeLongTail from '@/components/service/NearMeLongTail';
+/* NearMeLongTail ki `home` variant ab homepage par render NAHI hoti —
+   wajah neeche <NearMeBlock /> ke paas likhi hai (GSC data).
+   Component zinda hai aur area + brand page par chal raha hai:
+   src/components/service/NearMeLongTail.tsx */
 import BrandLogoGrid from '@/components/home/BrandLogoGrid';
 import LocalMapSection from '@/components/home/LocalMapSection';
 import BusinessPolicyBlock from '@/components/home/BusinessPolicyBlock';
@@ -51,7 +51,7 @@ import {
   localBusinessSchema, websiteSchema, organizationSchema, faqSchema, reviewSchema, jsonLd,
 } from '@/lib/seo/schema';
 import { SERVICED_BRANDS } from '@/lib/seo/patna-service-data';
-import { CONTACT, SERVICE } from '@/lib/constants';
+import { BRAND, CONTACT, SERVICE } from '@/lib/constants';
 import { getSlotAvailability } from '@/lib/social-proof';
 import { prisma } from '@/lib/db/prisma';
 
@@ -116,14 +116,36 @@ export async function generateMetadata(): Promise<Metadata> {
         none of them, so the homepage now owns it and the dedicated page keeps
         "RO Service in Patna" to itself.
       */
-      title: 'RO Service Near Me in Patna @8969821440 — ₹200 Visit',
+      /* 🔴 REVISED (deep audit) — upar wali theory ko GSC ne galat saabit kiya.
+         ═══════════════════════════════════════════════════════════════════
+         3 mahine ka GSC data, query contains "ro service near me", Pages tab:
+
+             PAGE                  "near me" page par   IMPR    CLICK    CTR
+             /service-patna                0             457      15   3.28%
+             /ro-service-in-patna         23             638      13   2.04%
+             /ro-services-patna           20             323       8   2.48%
+             /  (homepage)                33           1,389       3   0.22%
+
+         Jis page par "near me" EK BAAR BHI NAHI likha wahi #1 hai. Homepage,
+         jis par 33 baar likha hai aur jiske paas sabse zyada impression
+         hain, sabse kam click laata hai.
+
+         Google "near me" ko page par dhoondta hi nahi — wo phrase hata kar
+         searcher ki location daal deta hai (Mueller). Top-3 ranking pages me
+         sheher ka naam 85% me hota hai, "near" shabd sirf 20% me
+         (RicketyRoo 2026). Title ki jagah brand + sheher + asli hook ko do.
+
+         Head keyword "RO Service in Patna" ka AKELA maalik ab
+         /ro-service-in-patna hai — GSC: 19 click / 742 impression, saaf
+         leader. Homepage brand + offer ka maalik hai. */
+      title: `${BRAND.name} — RO Service in Patna · ₹${SERVICE.visitCharge} Visit, 90 Min`,
       description:
         'Expert RO repair & installation across Patna at ₹200 visit charge — others charge ₹350+. All brands, 90-min response, 30-day warranty. Call 8969821440.',
       keywords: [
         'RO service in Patna', 'RO repair Patna', 'water purifier service Patna',
-        'RO service near me', 'RO technician Patna', 'RO installation Patna',
+        'RO service in Patna', 'RO technician Patna', 'RO installation Patna',
         'Kent RO service Patna', 'Aquaguard service Patna', 'RO AMC Patna',
-        'water purifier repair near me Patna',
+        'water purifier repair in Patna',
       ],
     },
   });
@@ -374,8 +396,17 @@ export default async function HomePage() {
         {/* 11 Oct 2026 — "RO service center near me" cluster. Owner ne khud
             pakda ki ye query par site dikhti hi nahi thi; scan me nikla ki
             poori site par ye phrase 0 baar tha. Sirf JODA gaya hai. */}
+        {/* 🔴 Homepage par ab SIRF ek near-me section hai (NearMeBlock).
+            Pehle do the — NearMeBlock (4 H2) + NearMeLongTail home (3 H2)
+            = 7 near-me heading ek hi page par, aur site bhar me "near me"
+            784 baar, 128 page par. GSC kehta hai ye kaam nahi kar raha:
+            homepage 1,389 impression par sirf 3 click (0.22% CTR), jabki
+            /service-patna — jis par "near me" 0 baar hai — 15 click laata
+            hai. Google ka title guidance bhi yahi kehta hai: ek hi phrase
+            baar-baar dohraana result ko spammy banata hai.
+            NearMeLongTail ki home variant ab render nahi hoti; area aur
+            brand variant jaise the waise hain. */}
         <NearMeBlock areas={TOP_AREAS_FOR_NEARME} />
-        <NearMeLongTail variant="home" />
 
         <SearchAnswers />
 

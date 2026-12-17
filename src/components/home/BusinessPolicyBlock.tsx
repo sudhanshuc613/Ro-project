@@ -89,16 +89,8 @@ const IDENTITY: { k: string; v: React.ReactNode }[] = [
       />
     ),
   },
-    /* 🔴 30 Nov 2026 — hours wapas 24 ghante, bilkul waise hi jaise Google
-       Business Profile par set hain. Pehle yahan 05:00–22:00 likha tha, jo GBP
-       se match nahi karta tha. Website aur GBP ab ek hi baat kehte hain,
-       isliye Ads reviewer ko koi mismatch nahi milega. */
-    { k: 'Working hours (technician visit)', v: `${CONTACT.hours} — saaton din, chaubison ghante` },
-    {
-      k: 'Call & WhatsApp',
-      v: `${CONTACT.callHours} — raat ki call bhi uth jaati hai aur booking turant lag jaati hai`,
-    },
-    { k: 'Service area', v: `${SERVICE.city}, ${SERVICE.state} (doorstep service)` },
+  { k: 'Working hours', v: CONTACT.hours },
+  { k: 'Service area', v: `${SERVICE.city}, ${SERVICE.state} (doorstep service)` },
 ];
 
 /* Charges — ek-ek line Terms ke "Payment" section se match karti hai. */

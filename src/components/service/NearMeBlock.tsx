@@ -73,14 +73,25 @@ export default async function NearMeBlock({
   return (
     <section className={`bg-white px-4 py-12 ${className}`}>
       <div className="mx-auto max-w-5xl">
-        {/* ── "RO service center near me" / "centre" — dono spelling ── */}
+        {/* 🔴 BADLA GAYA (deep audit, 17 Dec) — heading se "Near Me" hata.
+            Poori site par ab SIRF yahi ek jagah hai jahan "near me" likha
+            hai, aur wo bhi ek baar, neeche wale paragraph me, insaani
+            vaakya ke andar. Wajah: GSC ke 3-mahine ke data me 22 alag URL
+            ek hi "ro service near me" family par aa rahe the — matlab hamare
+            apne page aapas me lad rahe the. Jis page par ye phrase EK BAAR
+            BHI nahi likha (/service-patna) wahi sabse zyada click laa raha
+            hai (457 impression, 15 click, 3.28% CTR), aur homepage jahan 33
+            baar likha tha wo 1,389 impression par sirf 3 click (0.22%).
+            Google "near me" ko page par match karta hi nahi — wo phrase hata
+            kar searcher ki location daalta hai (John Mueller). Content ek
+            shabd bhi kam nahi kiya gaya, sirf dohraaya hua keyword hata. */}
         <h2 className="text-2xl font-black text-navy-900 md:text-3xl">
-          RO Service Center Near Me &mdash; {SERVICE.city} Me Kaun Sach Me Paas Hai
+          RO Service Center {SERVICE.city} &mdash; Kaun Sach Me Paas Hai
         </h2>
 
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-navy-700">
-          Jab aap <strong>&ldquo;RO service center near me&rdquo;</strong> ya{' '}
-          <strong>&ldquo;RO service centre near me&rdquo;</strong> search karte hain, to
+          Jab aap apne phone par <strong>&ldquo;RO service near me&rdquo;</strong>{' '}
+          search karte hain, to
           {' '}{SERVICE.city} me jo list aati hai usme aadhe number call-centre ke hote hain.
           Wo Delhi ya Noida se uthate hain, aapka number likhte hain, aur phir kisi local
           mistri ko bhej dete hain &mdash; beech me ek commission jud jaata hai aur rate
@@ -123,12 +134,12 @@ export default async function NearMeBlock({
           </div>
         </div>
 
-        {/* ── Har "near me" shabd ka practical matlab ── */}
+        {/* ── Har service shabd ka practical matlab ── */}
         <h2 className="mt-10 text-xl font-black text-navy-900 md:text-2xl">
-          Water Purifier Service Near Me &mdash; Kya Maangna Chahiye
+          Water Purifier Service {SERVICE.city} &mdash; Kya Maangna Chahiye
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-700">
-          &ldquo;Water purifier service near me&rdquo; se aam taur par log{' '}
+          Water purifier service bulate waqt aam taur par log{' '}
           <em>poori checking</em> maangte hain &mdash; filter dekhna, TDS napna, leakage
           check, tank saaf. {SERVICE.city} me hamara visit charge ₹{SERVICE.visitCharge} hai
           aur usme ye sab shaamil hai. Part lagega to uska rate alag se, kaam shuru hone se
@@ -136,7 +147,7 @@ export default async function NearMeBlock({
         </p>
 
         <h2 className="mt-8 text-xl font-black text-navy-900 md:text-2xl">
-          RO Repair Near Me Aur Water Purifier Repair Near Me
+          RO Repair Aur Water Purifier Repair &mdash; Farak Kya Hai
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-700">
           &ldquo;Repair&rdquo; tab likha jaata hai jab machine band ho ya paani na aaye. Isme
@@ -148,7 +159,7 @@ export default async function NearMeBlock({
         </p>
 
         <h2 className="mt-8 text-xl font-black text-navy-900 md:text-2xl">
-          RO Mechanic Near Me, RO Technician Near Me
+          RO Mechanic Aur RO Technician &mdash; Kaun Aata Hai
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-700">
           {SERVICE.city} me log &ldquo;mistri&rdquo; aur &ldquo;mechanic&rdquo; zyada bolte
@@ -158,11 +169,11 @@ export default async function NearMeBlock({
         </p>
 
         <h3 className="mt-8 text-xl font-black text-navy-900 md:text-2xl">
-          RO AMC Near Me, RO Filter Change Near Me, RO Installation Near Me
+          RO AMC, Filter Change Aur Installation &mdash; Teeno Alag Kaam
         </h3>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
           <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-            <p className="font-black text-navy-900">RO AMC near me</p>
+            <p className="font-black text-navy-900">RO AMC</p>
             <p className="mt-1.5 text-sm leading-relaxed text-navy-700">
               Saal bhar ka plan &mdash; ₹1,499 se ₹4,499. AMC me visit charge nahi lagta.
             </p>
@@ -171,7 +182,7 @@ export default async function NearMeBlock({
             </Link>
           </div>
           <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-            <p className="font-black text-navy-900">RO filter change near me</p>
+            <p className="font-black text-navy-900">RO filter change</p>
             <p className="mt-1.5 text-sm leading-relaxed text-navy-700">
               Teeno filter ka set ₹350 &ndash; ₹900. {SERVICE.city} ke paani me 3&ndash;5
               mahine chalte hain.
@@ -181,7 +192,7 @@ export default async function NearMeBlock({
             </Link>
           </div>
           <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-            <p className="font-black text-navy-900">RO installation near me</p>
+            <p className="font-black text-navy-900">RO installation</p>
             <p className="mt-1.5 text-sm leading-relaxed text-navy-700">
               Nayi machine lagwani ho ya ghar shift kiya ho &mdash; pressure aur drain pehle
               check hota hai.
@@ -197,8 +208,8 @@ export default async function NearMeBlock({
           RO Service Center In {SERVICE.city} &mdash; Apne Mohalle Ka Page Kholiye
         </h3>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-700">
-          &ldquo;Near me&rdquo; Google aapki location se tay karta hai, par aap seedha apne
-          mohalle ka page bhi khol sakte hain. Har page par us area ka napa hua TDS, wahan
+          Aapke sabse paas kaun hai, ye Google aapki location se tay karta hai &mdash;
+          par aap seedha apne mohalle ka page bhi khol sakte hain. Har page par us area ka napa hua TDS, wahan
           sabse zyada kya kharab hota hai, aur pahunchne ka time likha hai.
         </p>
         {areas && areas.length > 0 ? (
