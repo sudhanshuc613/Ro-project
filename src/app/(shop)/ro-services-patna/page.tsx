@@ -326,7 +326,7 @@ export default async function ServiceHubPage() {
         <section className="bg-sand-100 py-12 md:py-16">
           <div className="container mx-auto px-4">
             <h2 className="mb-2 text-center font-display text-3xl font-extrabold text-navy-700">
-              Kaunsa kaam chahiye — seedha jawab
+              RO Service Price Patna — Kaunsa Kaam, Kitna Paisa
             </h2>
             <p className="mx-auto mb-9 max-w-2xl text-center text-muted">
               Symptom dekho, uske saamne wala page kholo.

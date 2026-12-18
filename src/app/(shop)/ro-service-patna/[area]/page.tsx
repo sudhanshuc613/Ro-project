@@ -56,7 +56,7 @@ import { areaPath } from '@/lib/seo/area-url';
 /* 13 Oct 2026 — "RO Service AIIMS Patna Patna" / "Patna City Patna" theek karne
    ke liye. 81 area par output wahi rehta hai; sirf 2 page sudhrte hain.
    Wajah file ke andar likhi hai (cannibalization bhi isi se hota tha). */
-import { areaCityLabel, areaCityTitle } from '@/lib/seo/area-city-label';
+import { areaCityLabel, areaCityTitle, areaHeadSafe, areaServiceHeading, areaInSuffix, areaPlainSuffix } from '@/lib/seo/area-city-label';
 import { tdsVerdict, costForecast, faultProfile, responseDetail } from '@/lib/seo/area-depth';
 import { ogImage } from '@/lib/seo/og-image';
 
@@ -92,7 +92,11 @@ export function generateMetadata({ params }: { params: { area: string } }): Meta
 
      Dropping the brand from the title costs nothing here: this is a local
      service query, not a brand query. Nobody searches "Aqua Perl". */
-  const title = `RO Service ${areaCityTitle(area.name)} ₹${SERVICE.visitCharge} · ${CONTACT.primaryPhone}`;
+  /* 🔴 17 Dec — "Patna City" jaise naam par shabd palat dete hain, warna
+     title me pillar ka head term ("RO Service Patna") ban jata tha. */
+  const title = areaHeadSafe(area.name)
+    ? `${areaCityTitle(area.name)} Me RO Service — ₹${SERVICE.visitCharge} · ${CONTACT.primaryPhone}`
+    : `RO Service ${areaCityTitle(area.name)} ₹${SERVICE.visitCharge} · ${CONTACT.primaryPhone}`;
   const description = `RO repair & installation in ${areaCityLabel(area.name)}. ₹${SERVICE.visitCharge} visit charge, technician in ${area.responseMin} min. All brands, ${SERVICE.warrantyDays}-day warranty. Call ${CONTACT.primaryPhone}.`;
 
   return {
@@ -101,13 +105,13 @@ export function generateMetadata({ params }: { params: { area: string } }): Meta
     title: { absolute: title },
     description,
     keywords: [
-      `RO service in ${area.name}`,
+      `RO service${areaInSuffix(area.name)}`,
       `RO repair ${area.name} Patna`,
       `RO service centre ${area.name}`,
       `water purifier service ${area.name}`,
       `RO installation ${area.name}`,
       `RO technician ${area.name} Patna`,
-      `Kent RO service ${area.name}`,
+      `Kent RO service${areaPlainSuffix(area.name)}`,
       `Aquaguard service ${area.name} Patna`,
       ...area.pincodes.map((p) => `RO service ${p}`),
     ],
@@ -176,7 +180,7 @@ export default async function AreaPage({ params }: { params: { area: string } })
           '@type': 'Service',
           '@id': `${BRAND.url}${areaPath(area.slug)}/#service`,
           serviceType: `RO Water Purifier Repair in ${area.name}`,
-          name: `RO Service in ${areaCityLabel(area.name)}`,
+          name: areaServiceHeading(area.name),
           /* 🔴 wahi ek @id, wahi ek naam — 83 area page par alag business
              nahi banta. Area `areaServed` se batate hain, naye entity se nahi. */
           provider: {
@@ -295,7 +299,7 @@ export default async function AreaPage({ params }: { params: { area: string } })
                 scripts/verify-h1-keyword.sh ab ye pakadta hai.
               */}
               <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight md:text-4xl">
-                RO Service in {areaCityLabel(area.name)}{' '}
+                {areaServiceHeading(area.name)}{' '}
                 <span className="mt-1 block text-xl text-aqua-300 md:text-2xl">
                   Visit Charge Only ₹{SERVICE.visitCharge}
                 </span>

@@ -47,6 +47,7 @@
 import Link from 'next/link';
 import { CONTACT, SERVICE } from '@/lib/constants';
 import type { ServiceAreaContent } from '@/lib/seo/patna-service-data';
+import { areaPlainSuffix } from '@/lib/seo/area-city-label';
 
 /** Slug se ek sthir 0/1/2 — har area ko hamesha wahi likhawat milti hai. */
 function variantOf(slug: string): 0 | 1 | 2 {
@@ -213,7 +214,7 @@ export default function AreaKeywordBlock({
 
         {/* ── 5. "Kent RO service {A}" + "Aquaguard service {A}" ── */}
         <h3 className="mt-10 text-xl font-black text-navy-900 md:text-2xl">
-          Kent RO Service {A}, Aquaguard Service {A} &mdash; Har Brand
+          Kent RO Service{areaPlainSuffix(A)}, Aquaguard Service {A} &mdash; Har Brand
         </h3>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-navy-700">
           {A} me Kent, Aquaguard, Pureit, Livpure, AO Smith, Nasaka aur locally assembled &mdash;

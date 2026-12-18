@@ -1,0 +1,173 @@
+=====================================================
+   18 DECEMBER — DEEP AUDIT KE BAAD KA CHHOTA UPDATE
+   9 file badli · 17 jagah · koi naya page nahi
+=====================================================
+
+Pichhli baar wala bada kaam live ho chuka hai aur sahi chal raha
+hai. Uske baad maine poori site ka DEEP AUDIT kiya — 152 page,
+154 keyword, ek-ek page ka title/H1/H2, andruni link, schema,
+canonical, aur content ka aapas me overlap.
+
+Usme 6 asli kami mili. Sab theek kar di. Ye uska update hai.
+
+
+-----------------------------------------------------
+  1. SABSE BADI PAKAD — "Patna City" area page
+-----------------------------------------------------
+  Problem: us ek page ka title/H1 aisa ban raha tha —
+      title : RO Service Patna City ₹200 · 8969821440
+      H1    : RO Service in Patna City Visit Charge Only ₹200
+  Dono ke andar hamara PILLAR keyword ज्यों का त्यों baith gaya:
+      "RO Service Patna"  aur  "RO Service in Patna"
+  Yani ek choti si area page pillar /ro-service-in-patna ke
+  saath head keyword par lad rahi thi. Page ke andar bhi 40+
+  jagah "Kent RO service in Patna City" jaisi lines thi.
+
+  Fix: jis area ka naam hi "Patna" se shuru hota hai, uske liye
+  shabd palat diye —
+      title : Patna City Me RO Service — ₹200 · 8969821440
+      H1    : Patna City Me RO Service
+      body  : "Kent RO service, Patna City" · "Havells RO service — Patna City"
+  Keyword zinda, head term ka phrase toot gaya.
+
+  🔴 Baaki 82 area page par ek akshar nahi badla — maine
+     kankarbagh, boring-road, aiims-patna teeno kholkar milaya.
+
+
+-----------------------------------------------------
+  2. BLOG vs RATE PAGE — dono "rate list 2026" maang rahe the
+-----------------------------------------------------
+  /ro-services-patna  (asli rate page, 4,727 word, 287 link)
+  /blog/ro-service-charge-patna-rate-list  (928 word, 8 link)
+  dono ka title "Rate List 2026" bol raha tha.
+
+  Fix: blog ka title guide wale angle par —
+      "RO Service Charge Patna — Dhokha Kaise Pakde (2026)"
+  Ab "rate list patna 2026" sirf money page ka hai.
+  (farak pehle 17% tha, ab 72% — matlab ladai khatam)
+
+
+-----------------------------------------------------
+  3. "water purifier service patna" ka koi maalik nahi tha
+-----------------------------------------------------
+  /service-patna ka title/H1 sirf "Repair" bolta tha, "Service"
+  nahi. Isliye homepage aage nikal raha tha.
+  Fix: /service-patna par H2 —
+      "Water Purifier Service Patna — Har Brand Ka Kaam"
+  (pehle: "We Repair Every RO Brand")
+
+
+-----------------------------------------------------
+  4. "ro service price patna" kahin tha hi nahi
+-----------------------------------------------------
+  Log "rate" bhi likhte hain aur "price" bhi. Site par "price"
+  shabd rate page par nahi tha.
+  Fix: /ro-services-patna par H2 —
+      "RO Service Price Patna — Kaunsa Kaam, Kitna Paisa"
+  (pehle: "Kaunsa kaam chahiye — seedha jawab")
+
+
+-----------------------------------------------------
+  5. "ro membrane change" — log yahi likhte hain
+-----------------------------------------------------
+  Page par sirf "membrane replacement" likha tha.
+  Fix: usi page me ek line judi —
+      'Patna me log isi kaam ko "RO membrane change" bhi kehte
+       hain — naam alag hai, kaam aur rate wahi hai.'
+
+
+-----------------------------------------------------
+  6. "water purifier amc patna" galat page par ja raha tha
+-----------------------------------------------------
+  Ye query /amc-plans (buying page) par ja rahi thi, jabki
+  jawab /ro-amc-patna par likha hai.
+  Fix: /ro-amc-patna par H2 —
+      "Water Purifier AMC Patna — Kya Milta Hai"
+  Ab maalik saaf: /ro-amc-patna 3.0 vs /amc-plans 0.5
+
+
+-----------------------------------------------------
+  7. Blog se rate page ko seedha link
+-----------------------------------------------------
+  Blog post se rate page ko koi majboot link nahi ja raha tha.
+  Fix: har blog post ke CTA box me —
+      "RO service charge Patna — poori rate list" → /ro-services-patna
+
+  🔴 SAAF-SAAF BATA DUN: "ro service charge patna" par abhi bhi
+     blog hi aage hai (24.7 vs rate page). Wajah — blog ka URL me
+     hi "ro-service-charge-patna" likha hai. Usko theek karne ka
+     ek hi tareeka tha: URL badalna + redirect. Wo maine JAAN
+     BOOJH KAR nahi kiya — URL badalne se jo thoda traffic abhi
+     aa raha hai wo bhi hil jaata. Iske badle blog ab apni taaqat
+     link se rate page ko de raha hai. Ye surakshit raasta hai.
+
+
+-----------------------------------------------------
+  "NEAR ME" PAR MAINE JAAN BOOJH KAR HAATH NAHI LAGAYA
+-----------------------------------------------------
+  Audit me 4 "near me" query aisi mili jinka koi page nahi hai.
+  Aam salah hoti "near me likh do". Maine NAHI likha — kyunki
+  aapke apne GSC data me ulta saaf dikh raha hai:
+
+     /service-patna     "near me" 0 baar page par  →  15 click
+     /  (homepage)      "near me" sabse zyada      →   3 click
+
+  Jis page par "near me" zyada likha tha, click utne hi kam.
+  Isliye near me ko 784 se 2 par laaya tha, aur ab wapas nahi
+  badha raha. Ye jaan boojh kar chhoda hua kaam hai, bhoola
+  hua nahi.
+
+
+-----------------------------------------------------
+  8. BADLI HUI FILE (9)
+-----------------------------------------------------
+   src/lib/seo/area-city-label.ts          (4 naye helper)
+   src/app/(shop)/ro-service-patna/[area]/page.tsx
+   src/components/service/AreaKeywordBlock.tsx
+   src/components/service/BrandAreaBlock.tsx
+   src/components/service/BrandAreaListBlock.tsx
+   src/app/(shop)/service-patna/page.tsx
+   src/app/(shop)/ro-services-patna/page.tsx
+   src/lib/seo/blog-data.ts
+   src/lib/seo/service-intent-data.ts
+   src/app/(shop)/blog/[slug]/page.tsx
+
+
+-----------------------------------------------------
+  TEST — ye sab maine chalakar dekha
+-----------------------------------------------------
+   npx tsc --noEmit            EXIT 0  (ek bhi error nahi)
+   npx next build              217/217 page
+   verify-h1-keyword.sh        PASS 66  FAIL 0
+   verify-near-me.sh           PASS 18  FAIL 0
+   verify-area-depth.sh        PASS 64  FAIL 0
+   anchor-cannibal-test.py     PASS 14  FAIL 0
+                               ──────────────────
+                               162 PASS / 0 FAIL
+
+   Patna City page :  "RO service in Patna City" ab 0 jagah
+                      "RO service Patna City"    ab 0 jagah
+   Kankarbagh page :  bilkul pehle jaisa (control check)
+   Glue bug (shabd chipakna) : nahi hai
+   Link ginti      :  /ro-service-in-patna 313 vs /service-patna 277
+                      (pehle jaisa — ek bhi link nahi toota)
+
+
+-----------------------------------------------------
+  UPLOAD — wahi purana tarika
+-----------------------------------------------------
+   aquaperl-FIX-18DEC.zip  download karke Downloads me rakho,
+   phir PowerShell me ye 4 line (CHALANE-WALI-4-LINE.txt me
+   bhi likhi hain):
+
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+Remove-Item "C:\Users\SUDHA\Downloads\aquaperl-FIX-18DEC" -Recurse -Force -ErrorAction SilentlyContinue
+[IO.Compression.ZipFile]::ExtractToDirectory("C:\Users\SUDHA\Downloads\aquaperl-FIX-18DEC.zip","C:\Users\SUDHA\Downloads\aquaperl-FIX-18DEC")
+cd "C:\Users\SUDHA\Downloads\aquaperl-FIX-18DEC"; powershell -ExecutionPolicy Bypass -File .\APPLY.ps1
+
+   Is baar script "Badli hui file : 9" dikhayegi (7 code file
+   + 2 guide file). Repo ka link bhi nahi poochhegi — yaad hai.
+
+   ⚠️ Is baar ADMIN wala kaam NAHI hai. Database me kuch nahi
+      badalna. Sirf upload, bas.
+=====================================================

@@ -191,6 +191,15 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
               </a>
             </div>
             <TrustBadges className="mt-4 text-navy-100" gbp={gbp} />
+            {/* 🔴 18 Dec — blog se money page ko majboot anchor. Pehle anchor
+                "all services" tha, jisse /ro-services-patna ko "charge/rate"
+                wali madad nahi mil rahi thi. */}
+            <p className="mt-4 text-sm text-navy-100">
+              Har kaam ka rate dekhna hai?{' '}
+              <Link href="/ro-services-patna" className="font-semibold text-white underline">
+                RO service charge Patna &mdash; poori rate list
+              </Link>
+            </p>
           </aside>
 
           <div className="mt-10">

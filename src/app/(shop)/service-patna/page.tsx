@@ -266,7 +266,7 @@ export default async function ServicePatnaPillar() {
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="font-display text-2xl font-extrabold text-navy-700 md:text-3xl">
-                We Repair Every RO Brand
+                Water Purifier Service Patna — Har Brand Ka Kaam
               </h2>
               <p className="mt-2 text-muted">
                 Model-specific fault guides with transparent repair pricing for each brand.

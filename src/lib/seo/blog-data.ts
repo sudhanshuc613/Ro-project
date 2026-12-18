@@ -259,7 +259,10 @@ export const BLOG_POSTS: BlogPost[] = [
   /* ══════════════════════════════════════════════════════════════════════ */
   {
     slug: 'ro-service-charge-patna-rate-list',
-    title: 'RO Service Charge Patna — Poori Rate List 2026',
+    /* 🔴 17 Dec — ye post /ro-services-patna (asli rate-list page) ke saath
+       "rate list patna 2026" par lad rahi thi. Post ko sawaal/guide wale
+       angle par shift kiya; "Rate List 2026" ab sirf money page ka hai. */
+    title: 'RO Service Charge Patna — Dhokha Kaise Pakde (2026)',
     description:
       'Patna me RO service ka sahi rate kya hai? Visit charge, filter, membrane, pump, AMC — sabka market rate aur hamara rate. Koi chhupa hua charge nahi.',
     published: '2026-09-03',

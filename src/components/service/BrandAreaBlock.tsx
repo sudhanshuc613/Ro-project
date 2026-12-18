@@ -59,6 +59,7 @@
 import Link from 'next/link';
 import { CONTACT, SERVICE } from '@/lib/constants';
 import type { ServiceAreaContent, BrandServiceContent } from '@/lib/seo/patna-service-data';
+import { areaInSuffix, areaPlainSuffix } from '@/lib/seo/area-city-label';
 
 /** Area slug se sthir 0/1/2 — har area ko hamesha wahi likhawat. */
 function variantOf(slug: string): 0 | 1 | 2 {
@@ -161,7 +162,7 @@ export default function BrandAreaBlock({
               className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
             >
               <h3 className="text-base font-bold text-navy-900">
-                {B} RO service in {area.name}
+                {B} RO service{areaInSuffix(area.name)}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {v === 0 && (
@@ -212,7 +213,7 @@ export default function BrandAreaBlock({
             return (
               <div key={b.slug}>
                 <h4 className="text-sm font-semibold text-navy-900">
-                  {B} RO service {area.name}
+                  {B} RO service{areaPlainSuffix(area.name)}
                 </h4>
                 <p className="text-xs text-slate-600">
                   {iss.issue} · {iss.typicalCost}

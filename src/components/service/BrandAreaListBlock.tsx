@@ -29,6 +29,7 @@ import Link from 'next/link';
 import { CONTACT, SERVICE } from '@/lib/constants';
 import { areaPath } from '@/lib/seo/area-url';
 import type { ServiceAreaContent, BrandServiceContent } from '@/lib/seo/patna-service-data';
+import { areaInSuffix, areaPlainSuffix } from '@/lib/seo/area-city-label';
 
 function rotation(slug: string): number {
   let h = 0;
@@ -90,7 +91,7 @@ export default function BrandAreaListBlock({
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h3 className="text-base font-bold text-navy-900">
-              {B} RO service in {lead.name}
+              {B} RO service{areaInSuffix(lead.name)}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               {lead.name} me har mahine karib {lead.monthlyJobs} kaam aate hain aur TDS{' '}
@@ -106,7 +107,7 @@ export default function BrandAreaListBlock({
           </article>
           <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h3 className="text-base font-bold text-navy-900">
-              {B} RO service in {second.name}
+              {B} RO service{areaInSuffix(second.name)}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               {second.name} ka paani {second.tdsRange} TDS par rehta hai, isliye {model}{' '}
@@ -131,7 +132,7 @@ export default function BrandAreaListBlock({
           {list.slice(2).map((a) => (
             <div key={a.slug}>
               <h4 className="text-sm font-semibold text-navy-900">
-                {B} RO service {a.name}
+                {B} RO service{areaPlainSuffix(a.name)}
               </h4>
               <p className="text-xs text-slate-600">
                 TDS {a.tdsRange} · {a.responseMin} min

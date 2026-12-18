@@ -388,7 +388,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
         ],
       },
       {
-        h2: 'RO AMC Patna — Kya Milta Hai',
+        h2: 'Water Purifier AMC Patna — Kya Milta Hai',
         lines: [
           'Saal me teen visit, har visit par TDS test.',
           'Phone par shikayat ke 24 ghante ke andar visit.',
@@ -695,6 +695,7 @@ export const SERVICE_INTENTS: ServiceIntent[] = [
       'The membrane is the part most often replaced when it did not need replacing. It is the expensive one, it is the one every customer has heard of, and unlike a filter you cannot tell by looking at it. That combination is why "membrane gaya hai" is the most profitable sentence a dishonest technician can say.',
       'There is an objective test, and it takes two minutes. Measure TDS going into the machine and TDS coming out. A healthy membrane removes roughly 85 to 95 percent of dissolved solids. If your input is 600 ppm and your output is 45, the membrane is doing its job and whatever is wrong is somewhere else. If input is 600 and output is 280, it is genuinely finished.',
       'We take that reading in front of you before we recommend anything, and again after fitting. Two numbers, before and after, on your card. That is the whole argument.',
+      'Patna me log isi kaam ko "RO membrane change" bhi kehte hain — naam alag hai, kaam aur rate wahi hai. RO membrane change Patna me ₹1,100 se shuru, fitting aur TDS proof ke saath.',
     ],
     steps: [
       {
