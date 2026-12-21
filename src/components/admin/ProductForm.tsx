@@ -60,6 +60,12 @@ export interface ProductFormData {
   freeShipping: boolean;
   isFeatured: boolean;
   status: string;
+  /* 🔴 21 Dec — rating/soldCount pehle sirf seed (code) me the, admin se
+     badalne ka koi raasta nahi tha. Google Ads ke liye ye dikhna zaroori
+     hai ki ye number maalik ke control me hain. */
+  ratingAvg: number;
+  ratingCount: number;
+  soldCount: number;
   images: { url: string; altText: string; isPrimary: boolean }[];
   specifications: { specGroup: string; specKey: string; specValue: string }[];
   seo: { metaTitle: string; metaDescription: string; metaKeywords: string };
@@ -73,6 +79,7 @@ const EMPTY: ProductFormData = {
   purificationTech: [], warrantyMonths: 12, storageLitres: 0, capacityLph: 0,
   isPanIndia: true, requiresInstallation: false, freeShipping: false, isFeatured: false,
   status: 'DRAFT',
+  ratingAvg: 0, ratingCount: 0, soldCount: 0,
   images: [
     { url: '', altText: '', isPrimary: true },
     { url: '', altText: '', isPrimary: false },
@@ -362,6 +369,39 @@ export default function ProductForm({
               <Toggle label="Ships pan-India" checked={f.isPanIndia} onChange={(v) => up('isPanIndia', v)} />
               <Toggle label="Requires installation" checked={f.requiresInstallation} onChange={(v) => up('requiresInstallation', v)} />
               <Toggle label="Free shipping" checked={f.freeShipping} onChange={(v) => up('freeShipping', v)} />
+            </div>
+
+            {/* ══ Rating / social proof — 21 Dec ══
+                Ye teen number pehle seed file me likhe hue the aur admin se
+                badle hi nahi ja sakte the. Ab yahan se control hota hai.
+                ⚠️ Jhoothi rating Google Ads policy ka ulanghan hai. */}
+            <div className="md:col-span-2 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+              <p className="font-display text-sm font-bold text-navy-700">
+                Rating &amp; Reviews
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-amber-800">
+                ⚠️ Sirf ASLI review ka number daalo. Jhoothi rating Google Ads
+                ki &quot;misrepresentation&quot; policy me aati hai aur account band ho
+                sakta hai. Review count 0 rakhoge to page par rating dikhegi hi
+                nahi &mdash; wahi sabse safe hai.
+              </p>
+              <div className="mt-3 grid gap-4 md:grid-cols-3">
+                <Field label="Rating (0 - 5)" hint="Jaise 4.5">
+                  <input type="number" step="0.1" min={0} max={5} className={inp}
+                    value={f.ratingAvg}
+                    onChange={(e) => up('ratingAvg', Math.min(5, Math.max(0, Number(e.target.value))))} />
+                </Field>
+                <Field label="Kitne review" hint="0 = page par kuch nahi dikhega">
+                  <input type="number" min={0} className={inp}
+                    value={f.ratingCount}
+                    onChange={(e) => up('ratingCount', Math.max(0, Number(e.target.value)))} />
+                </Field>
+                <Field label="Kitne bike (sold)" hint="20 se kam = page par nahi dikhega">
+                  <input type="number" min={0} className={inp}
+                    value={f.soldCount}
+                    onChange={(e) => up('soldCount', Math.max(0, Number(e.target.value)))} />
+                </Field>
+              </div>
             </div>
           </div>
         )}

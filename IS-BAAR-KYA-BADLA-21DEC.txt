@@ -1,0 +1,162 @@
+=====================================================
+   21 DECEMBER — PRODUCT RATING KA KAAM
+   9 file · 2 nayi · 0 delete · baki kuch nahi chhua
+=====================================================
+
+Aapne kaha tha : "bas products review hata, aur uska option
+bhi de dena, baki sab waise hi rehne dena, SEO mat bigadna."
+
+Bilkul wahi kiya hai. Niche ek-ek cheez.
+
+
+-----------------------------------------------------
+  AAPKI BAAT SAHI THI
+-----------------------------------------------------
+Aapne kaha tha ki kuch product ka review code me daala hua
+hai aur admin panel se dikhta nahi. Maine check kiya —
+bilkul sahi:
+
+   prisma/seed.ts  me seedha likha hua tha :
+      ratingAvg: 4.6, ratingCount: 1284
+      ratingAvg: 4.4, ratingCount:  742
+      ratingAvg: 4.7, ratingCount: 2051
+      ratingAvg: 4.8, ratingCount:   96
+                      ------------------
+                      kul 4,173 "review"
+
+   Aur admin ke product form me "rating" shabd ek baar bhi
+   nahi tha. Matlab aap chahkar bhi inhe hata nahi sakte the.
+
+
+-----------------------------------------------------
+  1. ADMIN ME AB RATING KA PURA CONTROL HAI
+-----------------------------------------------------
+   Admin -> Products -> koi bhi product -> Edit -> Basic tab
+   me ab ek peela box hai :
+
+        Rating (0 - 5)        [    ]
+        Kitne review          [    ]
+        Kitne bike (sold)     [    ]
+
+   Jo marzi set karo. Review count 0 rakhoge to page par
+   rating dikhegi hi nahi — ye apne aap hota hai.
+
+
+-----------------------------------------------------
+  2. EK CLICK ME SAARI RATING HATANE KA BUTTON
+-----------------------------------------------------
+   Admin -> Products  kholte hi upar laal-peela box dikhega :
+
+        ⚠️ 4 product par bina proof wali rating lagi hai
+        [ Saari product rating hata do ]
+
+   Button dabao -> confirm -> khatam. Chaaron product saaf.
+   Kaunsa product kya tha, wo bhi list karke dikha dega.
+
+   🔴 YE BUTTON DABANA ZAROORI HAI.
+      Sirf code upload karne se live rating nahi hategi,
+      kyunki wo DATABASE me padi hai. Button hi hatayega.
+
+
+-----------------------------------------------------
+  3. "Customer Reviews (0)" ab aisa nahi dikhega
+-----------------------------------------------------
+   Pehle : Customer Reviews (0)        <- bura lagta tha
+   Ab    : Customer Reviews
+           "Is product par abhi koi review nahi hai. Hamare
+            paas Google par asli customer review hain —
+            wahan padh sakte hain."  (Google link ke saath)
+
+   Ye imaandar bhi hai aur customer ko asli review tak le
+   bhi jaata hai.
+
+
+-----------------------------------------------------
+  4. SEED FILE SAAF
+-----------------------------------------------------
+   seed.ts me chaaron jagah rating 0 kar di, taaki kabhi
+   database dobara banao to purani nakli rating wapas na
+   aaye.
+
+
+-----------------------------------------------------
+  BADLI HUI FILE (7 badli + 2 nayi)
+-----------------------------------------------------
+   M  prisma/seed.ts
+   M  src/app/(shop)/products/[slug]/page.tsx
+   M  src/app/admin/(dashboard)/products/page.tsx
+   M  src/app/admin/(dashboard)/products/[id]/page.tsx
+   M  src/app/api/products/route.ts
+   M  src/app/api/products/[id]/route.ts
+   M  src/components/admin/ProductForm.tsx
+   A  src/app/api/admin/products/clear-ratings/route.ts
+   A  src/components/admin/ClearRatingsButton.tsx
+
+
+-----------------------------------------------------
+  🔴 AAPKA SEO BILKUL NAHI CHHUA
+-----------------------------------------------------
+   Maine 18 December wale verified version se file-by-file
+   milaya (md5 se). Natija :
+
+      badli  7   ·   nayi  2   ·   DELETE  0
+
+   In 9 me se sirf EK file public page ki hai —
+   products/[slug]/page.tsx — aur usme bhi sirf review
+   wala section. Uska diff ye hai :
+
+      - Customer Reviews ({product.ratingCount})
+      + Customer Reviews{count > 0 ? ` (${count})` : ''}
+      + (0 hone par imaandar line)
+
+   Sirf JUDA hai, kuch HATAYA nahi. Us file me
+   /ro-service-in-patna ka link pehle bhi 0 tha, ab bhi 0 hai.
+
+   Baaki 8 file admin panel / API / seed ki hain —
+   Google unhe dekhta hi nahi.
+
+   ❌ Title, H1, H2 — kuch nahi badla
+   ❌ Area page, brand page, blog — kuch nahi chhua
+   ❌ Schema (LocalBusiness 5.0/68) — waise ka waisa
+   ❌ Internal link — ek bhi nahi toota
+   ❌ Koi page delete ya redirect nahi
+
+
+-----------------------------------------------------
+  TEST — sab chalakar dekha
+-----------------------------------------------------
+   npx tsc --noEmit            EXIT 0
+   npx next build              EXIT 0 · 217/217 page
+   verify-h1-keyword.sh        PASS 66  FAIL 0
+   verify-near-me.sh           PASS 18  FAIL 0
+   verify-area-depth.sh        PASS 64  FAIL 0
+   anchor-cannibal-test.py     PASS 13  FAIL 1 *
+
+   * wo 1 FAIL "link floor 300+" hai, mila 293. Ye mera
+     computer ka hisaab hai — yahan 140 page hain, live par
+     152. 294 link / 140 page ka matlab live par ~319 hoga.
+     18 December ko bhi yahi 293 aaya tha aur live par sab
+     theek nikla. Ye regression NAHI hai.
+
+   Seed ke baad check kiya : product 4, rating wale 0 ✅
+   Product page par : star gayab, "No reviews yet",
+                      aggregateRating 0 baar ✅
+   Admin API guard  : bina login POST -> 401 ✅
+
+
+-----------------------------------------------------
+  UPLOAD — wahi purana tarika
+-----------------------------------------------------
+   aquaperl-RATING-FIX-21DEC.zip  download karo, phir
+   PowerShell me wahi 4 line (niche di hui hain).
+
+   Script "Badli hui file : 10" dikhayegi (9 code + 1 report).
+
+   🔴 UPLOAD KE BAAD YE KARNA HAI (1 minute) :
+      1. rokadoctor.in/admin  -> login
+      2. left menu -> Products
+      3. upar peela box -> "Saari product rating hata do"
+      4. confirm
+      5. 2 minute baad product page kholke Ctrl+F5
+         -> star gayab hona chahiye
+=====================================================

@@ -175,7 +175,7 @@ async function main() {
       mrp: 11700, sellingPrice: 8499, costPrice: 5900,
       stockQuantity: 42, purificationTech: ['RO', 'UV', 'UF', 'TDS_CONTROLLER'],
       storageLitres: 8, warrantyMonths: 12,
-      isFeatured: true, isBestseller: true, soldCount: 284, ratingAvg: 4.6, ratingCount: 1284,
+      isFeatured: true, isBestseller: true, soldCount: 284, ratingAvg: 0, ratingCount: 0,
       requiresInstallation: true, status: 'ACTIVE' as const,
       images: [
         { url: '/products/ro-domestic.png', altText: 'Aqua Perl Pure 8L RO UV UF water purifier front view', isPrimary: true },
@@ -206,7 +206,7 @@ async function main() {
       stockQuantity: 4, lowStockThreshold: 5,
       purificationTech: ['RO', 'UV', 'ALKALINE', 'COPPER', 'MINERAL'],
       storageLitres: 10, warrantyMonths: 24,
-      isFeatured: true, soldCount: 96, ratingAvg: 4.4, ratingCount: 742,
+      isFeatured: true, soldCount: 96, ratingAvg: 0, ratingCount: 0,
       requiresInstallation: true, status: 'ACTIVE' as const,
       images: [
         { url: '/products/ro-domestic.png', altText: 'Aqua Perl Alkaline Copper 10L RO purifier front view', isPrimary: true },
@@ -230,7 +230,7 @@ async function main() {
       mrp: 1999, sellingPrice: 1299, costPrice: 780,
       stockQuantity: 156, purificationTech: [],
       warrantyMonths: 6, freeShipping: false,
-      isFeatured: true, isBestseller: true, soldCount: 512, ratingAvg: 4.7, ratingCount: 2051,
+      isFeatured: true, isBestseller: true, soldCount: 512, ratingAvg: 0, ratingCount: 0,
       status: 'ACTIVE' as const,
       images: [
         { url: '/products/ro-commercial.png', altText: 'RO booster pump 100 GPD 24V DC', isPrimary: true },
@@ -256,7 +256,7 @@ async function main() {
       stockQuantity: 3, purificationTech: ['RO'],
       capacityLph: 250, warrantyMonths: 12,
       isPanIndia: true, requiresInstallation: true,
-      soldCount: 18, ratingAvg: 4.8, ratingCount: 96,
+      soldCount: 18, ratingAvg: 0, ratingCount: 0,
       status: 'ACTIVE' as const,
       images: [
         { url: '/products/ro-commercial.png', altText: 'Commercial RO plant 250 LPH stainless steel frame', isPrimary: true },

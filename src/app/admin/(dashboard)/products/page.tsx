@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { prisma } from '@/lib/db/prisma';
 import { formatINR } from '@/lib/utils/format';
+import ClearRatingsButton from '@/components/admin/ClearRatingsButton';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Products' };
@@ -18,6 +19,11 @@ export default async function AdminProductsPage() {
     },
   });
 
+  /* Kitne product par abhi rating lagi hai — button isi se decide hota hai. */
+  const ratedCount = await prisma.product.count({
+    where: { deletedAt: null, ratingCount: { gt: 0 } },
+  });
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -32,6 +38,11 @@ export default async function AdminProductsPage() {
           + Add Product
         </Link>
       </div>
+
+      {/* 🔴 21 Dec — bina proof wali product rating hatane ka ek-click button.
+          4 product par database me 4,173 "review" padi thi jo kabhi kisi
+          customer ne likhi hi nahi thi. Google Ads policy ka maamla hai. */}
+      <ClearRatingsButton withRatings={ratedCount} />
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="overflow-x-auto">

@@ -113,6 +113,9 @@ const createProductSchema = z.object({
   requiresInstallation: z.boolean().default(false),
   freeShipping: z.boolean().default(false),
   status: z.enum(['DRAFT','ACTIVE','OUT_OF_STOCK','ARCHIVED']).default('DRAFT'),
+  ratingAvg: z.number().min(0).max(5).default(0),
+  ratingCount: z.number().int().nonnegative().default(0),
+  soldCount: z.number().int().nonnegative().default(0),
   // Accept both a relative path (/products/x.jpg) and a full CDN URL
   images: z.array(z.object({
     url: z.string().min(1, 'Image path required'),
@@ -213,6 +216,7 @@ export async function POST(req: NextRequest) {
           warrantyMonths: d.warrantyMonths,
           isPanIndia: d.isPanIndia, requiresInstallation: d.requiresInstallation,
           freeShipping: d.freeShipping, isFeatured: d.isFeatured, status: d.status,
+          ratingAvg: d.ratingAvg, ratingCount: d.ratingCount, soldCount: d.soldCount,
           createdBy: session.user.id,
           images: {
             create: d.images.map((img, i) => ({

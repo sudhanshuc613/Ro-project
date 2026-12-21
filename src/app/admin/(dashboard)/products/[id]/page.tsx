@@ -55,6 +55,9 @@ export default async function EditProductPage({ params }: { params: { id: string
     freeShipping: product.freeShipping,
     isFeatured: product.isFeatured,
     status: product.status,
+    ratingAvg: Number(product.ratingAvg),
+    ratingCount: product.ratingCount,
+    soldCount: product.soldCount,
     images: product.images.length
       ? product.images.map((i) => ({ url: i.url, altText: i.altText, isPrimary: i.isPrimary }))
       : [{ url: '', altText: '', isPrimary: true }, { url: '', altText: '', isPrimary: false }],

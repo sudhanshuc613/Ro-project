@@ -407,8 +407,24 @@ export default async function ProductPage({ params }: Props) {
           {/* ═══ Reviews ═══ */}
           <section id="reviews" className="mt-14 border-t border-navy-50 pt-10">
             <h2 className="font-display text-2xl font-bold text-navy-700">
-              Customer Reviews ({product.ratingCount})
+              Customer Reviews{product.ratingCount > 0 ? ` (${product.ratingCount})` : ''}
             </h2>
+            {/* 🔴 21 Dec — pehle yahan "Customer Reviews (0)" likha aata tha.
+                Ab bina review wale product par saaf-saaf sach likha hai. */}
+            {product.ratingCount === 0 && (
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Is product par abhi koi review nahi hai. Hamare paas Google par{' '}
+                <a
+                  href="https://www.google.com/search?q=Aqua+Perl+RO+Service+Patna"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-aqua-600 hover:underline"
+                >
+                  asli customer review
+                </a>{' '}
+                hain &mdash; wahan padh sakte hain.
+              </p>
+            )}
             {/* <ReviewList productId={product.id} /> */}
           </section>
 

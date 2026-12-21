@@ -44,6 +44,11 @@ const schema = z.object({
   freeShipping: z.boolean(),
   isFeatured: z.boolean(),
   status: z.enum(['DRAFT', 'ACTIVE', 'OUT_OF_STOCK', 'ARCHIVED']),
+  /* 🔴 21 Dec — rating/soldCount ab admin se set hote hain. Pehle ye sirf
+     seed file me the, isliye jhoothe number hata hi nahi sakte the. */
+  ratingAvg: z.number().min(0).max(5).optional(),
+  ratingCount: z.number().int().nonnegative().optional(),
+  soldCount: z.number().int().nonnegative().optional(),
   images: z.array(z.object({
     url: z.string().min(1),
     altText: z.string().max(200),
@@ -174,6 +179,9 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
           freeShipping: d.freeShipping,
           isFeatured: d.isFeatured,
           status: d.status,
+          ...(d.ratingAvg   === undefined ? {} : { ratingAvg: d.ratingAvg }),
+          ...(d.ratingCount === undefined ? {} : { ratingCount: d.ratingCount }),
+          ...(d.soldCount   === undefined ? {} : { soldCount: d.soldCount }),
           images: {
             create: images.map((img, i) => ({
               url: img.url,
