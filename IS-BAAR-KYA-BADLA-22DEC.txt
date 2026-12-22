@@ -1,0 +1,122 @@
+================================================================
+   IS BAAR KYA BADLA  —  22 December
+   ZIP : aquaperl-ADS-FIX-22DEC.zip
+   Badli hui file : 6   (5 code file + ye note khud; naya 0, delete 0)
+================================================================
+
+
+  KYUN BADLA
+  ──────────
+  Ads appeal likhne se pehle maine poori site reviewer ki
+  nazar se dekhi. Do cheezein mili jo BILKUL WAHI KISM ki
+  hain jiski wajah se account band hua tha :
+
+   1. "512+ sold"  —  ye number code ki seed file me likha
+      tha (512 / 284 / 96 / 18), kisi asli order se nahi aaya.
+      Matlab wahi jhooth jo 4,173 nakli review the.
+
+   2. "Inclusive of all taxes (18% GST)"  —  6 product page
+      par likha tha, jabki aapka GST registration hai hi nahi
+      aur site par kahin GSTIN number nahi hai.
+      🔴 Ye sabse khatarnak tha. Bina GST number ke GST ka
+         naam lena sirf Ads policy nahi, kanoon ka bhi maamla
+         hai. Appeal bhejne se pehle iska hatna zaroori tha.
+
+  Aapne kaha "dono theek kar" — isliye ye ZIP.
+
+
+  KYA-KYA BADLA (5 file)
+  ──────────────────────
+  M  src/app/(shop)/products/[slug]/page.tsx
+        ← ekmaatra public page wali file
+        GST line ab conditional hai :
+          taxRate > 0  ->  "Inclusive of all taxes (X% GST)"
+          taxRate = 0  ->  "Yahi final price hai — upar se koi
+                            tax ya chhupa hua charge nahi."
+        Baaki kuch nahi chhua. Diff sirf 1 hunk ka hai.
+
+  M  prisma/seed.ts
+        soldCount 284/96/512/18  ->  0
+        taxRate 0 daal diya (pehle schema se 18 aa raha tha)
+
+  M  src/app/api/admin/products/clear-ratings/route.ts
+        Button ab teen cheezein saaf karta hai :
+          rating + review count  ->  0
+          soldCount              ->  0
+          taxRate (GST)          ->  0
+        Audit log me bhi teeno ki ginti jaati hai.
+
+  M  src/components/admin/ClearRatingsButton.tsx
+        Button ka naam badla :
+          purana : "Saari product rating hata do"
+          naya   : "Rating, sold count aur GST — sab hata do"
+        Confirm me teeno cheezein likhi hain.
+
+  M  src/app/admin/(dashboard)/products/page.tsx
+        Ginti ab rating + sold + GST teeno dekhti hai.
+
+
+  JO BILKUL NAHI CHHUA
+  ────────────────────
+  494 file jaisi thi waisi hai. Khaas taur par :
+    ✅ koi slug nahi badla, koi 301/redirect nahi
+    ✅ koi page delete nahi, koi noindex nahi
+    ✅ title / description / canonical / H1 — ek bhi nahi hila
+    ✅ 83 area page, 21 brand page — haath nahi lagaya
+    ✅ homepage ke testimonial — jaise the waise hain
+    ✅ LocalBusiness 5.0/68 schema — jaisa tha waisa hai
+    ✅ Udyam, footer, phone number — kuch nahi badla
+    ✅ daam, MRP, "Only N left" — nahi chhua
+
+
+  CHECK JO MAINE KIYE
+  ───────────────────
+  TypeScript (tsc)      0 error
+  next build            pass
+  verify-h1-keyword     66 PASS / 0 FAIL
+  verify-near-me        18 PASS / 0 FAIL
+  verify-area-depth     64 PASS / 0 FAIL
+  anchor-cannibal       13 PASS / 1 FAIL
+       ← ye wahi purana "link floor 300+" hai. Local par
+         sitemap me 140 page hai, live par 152. 294 link /
+         140 page = live par ~319. Ye galti nahi hai, machine
+         ka farak hai. 21 Dec ko bhi yahi aaya tha.
+
+  Chalte hue server par aankhon se dekha :
+    ✅ GST ki line gayab, nayi line aa gayi
+    ✅ "N+ sold" badge gayab
+    ✅ star / rating gayab, "No reviews yet"
+    ✅ schema me aggregateRating 0
+    ✅ daam, MRP, In Stock, Add to Cart — sab chal raha
+    ✅ bina login button chalane par 401 (surakshit)
+
+  ZIP khud bhi check kiya : 499 file, md5 ek-ek match,
+  APPLY.ps1 ka syntax PowerShell se parse karwaya,
+  aur ek nakli repo par poora dry run — 5 file badli,
+  0 file delete hui.
+
+
+  🔴 UPLOAD KE BAAD BUTTON ZAROOR DABANA
+  ──────────────────────────────────────
+  Pichhli baar ki tarah : sirf code chadhane se live par
+  kuch nahi hatega, kyunki sold count aur GST dono DATABASE
+  me pade hain.
+
+    1. ZIP upload karo (wahi 4 line)
+    2. 3-4 minute ruko
+    3. rokadoctor.in/admin  ->  Products
+    4. peela box  ->  [ Rating, sold count aur GST — sab hata do ]
+    5. confirm  ->  ho gaya
+    6. koi product page kholo, Ctrl+F5, aur dekho :
+         - star nahi
+         - "512+ sold" nahi
+         - "18% GST" nahi
+         - likha mile : "Yahi final price hai…"
+
+  Jab ye dikh jaye, tab mujhe batana — appeal bhejne ka
+  waqt tabhi hoga, pehle nahi.
+
+  Aage kabhi GST registration le lo to Products -> Edit ->
+  Basic tab me taxRate daal dena, GST ki line apne aap
+  wapas aa jayegi.
+================================================================

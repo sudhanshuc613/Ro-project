@@ -13,6 +13,14 @@
  * maalik ko ek click me sab saaf karne ka tareeka chahiye — database
  * kholne ki zarurat na pade.
  *
+ * 🔴 22 December 2026 — dayra badhaya
+ * ─────────────────────────────────
+ * Ads reviewer ki nazar se dekha to do aur waise hi bina-proof dawe mile:
+ *   • "512+ sold" jaisa number — ye bhi seed file se aaya tha, asli order se nahi
+ *   • "Inclusive of all taxes (18% GST)" — jabki GST registration hai hi nahi
+ * Dono ab isi button se saaf hote hain. soldCount asli order par apne aap
+ * badhta rahega (order.service.ts), bas jhootha starting number hat jayega.
+ *
  * ratingCount 0 hote hi page par rating apne aap gayab ho jati hai:
  *   • ReviewSummary      -> `if (!count) return "No reviews yet"`
  *   • ProductCard        -> `{product.ratingCount > 0 && ...}`
@@ -22,6 +30,7 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { revalidatePath } from 'next/cache';
+import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/db/prisma';
 import { authOptions } from '@/lib/auth';
 import { logAudit } from '@/server/services/audit.service';
@@ -36,9 +45,21 @@ export async function POST() {
   }
 
   /* Pehle ginti kar lo taaki maalik ko dikh sake ki kya-kya hata. */
+  const DIRTY: Prisma.ProductWhereInput = {
+    deletedAt: null,
+    OR: [
+      { ratingCount: { gt: 0 } },
+      { soldCount: { gt: 0 } },
+      { taxRate: { gt: 0 } },
+    ],
+  };
+
   const before = await prisma.product.findMany({
-    where: { deletedAt: null, ratingCount: { gt: 0 } },
-    select: { id: true, name: true, slug: true, ratingAvg: true, ratingCount: true },
+    where: DIRTY,
+    select: {
+      id: true, name: true, slug: true,
+      ratingAvg: true, ratingCount: true, soldCount: true, taxRate: true,
+    },
     orderBy: { ratingCount: 'desc' },
   });
 
@@ -47,25 +68,27 @@ export async function POST() {
       cleared: 0,
       removedReviews: 0,
       products: [],
-      message: 'Pehle se saaf hai — kisi bhi product par rating nahi hai.',
+      message: 'Pehle se saaf hai — kisi product par rating, sold count ya GST nahi hai.',
     });
   }
 
   const removedReviews = before.reduce((sum, p) => sum + p.ratingCount, 0);
+  const removedSold = before.reduce((sum, p) => sum + p.soldCount, 0);
+  const removedGst = before.filter((p) => Number(p.taxRate) > 0).length;
 
   const result = await prisma.product.updateMany({
-    where: { deletedAt: null, ratingCount: { gt: 0 } },
-    data: { ratingAvg: 0, ratingCount: 0 },
+    where: DIRTY,
+    data: { ratingAvg: 0, ratingCount: 0, soldCount: 0, taxRate: 0 },
   });
 
   try {
     await logAudit({
       actorId: session!.user.id,
-      action: 'product.clear_ratings',
+      action: 'product.clear_unverified_claims',
       entityType: 'PRODUCT',
       entityId: 'bulk',
       beforeData: before,
-      afterData: { cleared: result.count, removedReviews },
+      afterData: { cleared: result.count, removedReviews, removedSold, removedGst },
     });
   } catch {
     /* Audit log fail ho to bhi kaam ruknaa nahi chahiye. */
@@ -76,14 +99,26 @@ export async function POST() {
   revalidatePath('/');
   for (const p of before) revalidatePath(`/products/${p.slug}`);
 
+  const parts = [
+    removedReviews > 0 ? `${removedReviews} nakli review` : null,
+    removedSold > 0 ? `${removedSold} "sold" count` : null,
+    removedGst > 0 ? `${removedGst} product ka GST dawa` : null,
+  ].filter(Boolean);
+
   return NextResponse.json({
     cleared: result.count,
     removedReviews,
+    removedSold,
+    removedGst,
     products: before.map((p) => ({
       name: p.name,
       slug: p.slug,
-      was: `${Number(p.ratingAvg).toFixed(1)} ★ / ${p.ratingCount}`,
+      was: [
+        p.ratingCount > 0 ? `${Number(p.ratingAvg).toFixed(1)} ★ / ${p.ratingCount} review` : null,
+        p.soldCount > 0 ? `${p.soldCount}+ sold` : null,
+        Number(p.taxRate) > 0 ? `${Number(p.taxRate)}% GST` : null,
+      ].filter(Boolean).join(' · '),
     })),
-    message: `${result.count} product saaf ho gaye (${removedReviews} nakli review hate).`,
+    message: `${result.count} product saaf ho gaye (${parts.join(', ')} hata).`,
   });
 }

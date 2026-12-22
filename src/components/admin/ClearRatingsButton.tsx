@@ -2,7 +2,8 @@
 
 /**
  * 🔴 21 December 2026
- * Ek click me saare product ki rating/review count zero kar deta hai.
+ * Ek click me saare product ke bina-proof dawe zero kar deta hai:
+ * rating, review count, "N+ sold" number aur GST ka dawa.
  *
  * Kyun: 4 product par database me 4,173 "review" padi thi jo kabhi kisi
  * customer ne likhi hi nahi. Google Ads account "Unacceptable business
@@ -23,15 +24,19 @@ interface ClearedProduct {
 }
 
 export default function ClearRatingsButton({ withRatings }: { withRatings: number }) {
+  /* `withRatings` = kitne product par rating / sold count / GST me se kuch bhi laga hai */
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<ClearedProduct[] | null>(null);
 
   async function run() {
     const ok = window.confirm(
-      `${withRatings} product par rating lagi hai.\n\n`
-      + 'Sab hata di jayengi (rating 0, review count 0).\n'
-      + 'Page par star apne aap gayab ho jayenge.\n\n'
+      `${withRatings} product par bina proof wale dawe lage hain.\n\n`
+      + 'Sab hata diye jayenge:\n'
+      + '  • rating aur review count -> 0\n'
+      + '  • "N+ sold" number -> 0\n'
+      + '  • GST ka dawa -> hat jayega\n\n'
+      + 'Page par star, sold badge aur GST line apne aap gayab ho jayengi.\n'
       + 'Ye wapas nahi hoga. Aage badhein?',
     );
     if (!ok) return;
@@ -78,7 +83,7 @@ export default function ClearRatingsButton({ withRatings }: { withRatings: numbe
     return (
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
         <p className="text-sm font-semibold text-navy-700">
-          ✅ Rating saaf hai &mdash; kisi bhi product par review count nahi hai.
+          ✅ Saaf hai &mdash; kisi product par rating, &quot;sold&quot; number ya GST ka dawa nahi hai.
         </p>
       </div>
     );
@@ -87,12 +92,14 @@ export default function ClearRatingsButton({ withRatings }: { withRatings: numbe
   return (
     <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
       <p className="font-display text-sm font-bold text-navy-700">
-        ⚠️ {withRatings} product par bina proof wali rating lagi hai
+        ⚠️ {withRatings} product par bina proof wale dawe lage hain
       </p>
       <p className="mt-1 text-xs leading-relaxed text-amber-900">
-        Ye number database me padi hain, kisi customer ne nahi likhi. Google Ads
-        ki policy me ye &quot;misrepresentation&quot; hai. Ek click me sab hata
-        sakte hain &mdash; page par star apne aap gayab ho jayenge.
+        Rating, &quot;N+ sold&quot; ka number aur &quot;18% GST&quot; &mdash; ye teeno
+        database me pade hain. Na kisi customer ne review likha, na itni bikri hui,
+        na aapka GST registration hai. Google Ads ki policy me ye
+        &quot;misrepresentation&quot; hai. Ek click me sab hat jayega &mdash; star,
+        sold badge aur GST line page par apne aap gayab ho jayengi.
       </p>
       <button
         type="button"
@@ -100,7 +107,7 @@ export default function ClearRatingsButton({ withRatings }: { withRatings: numbe
         disabled={busy}
         className="mt-3 rounded-lg bg-red-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-60"
       >
-        {busy ? 'Hata raha hoon…' : 'Saari product rating hata do'}
+        {busy ? 'Hata raha hoon…' : 'Rating, sold count aur GST — sab hata do'}
       </button>
     </div>
   );

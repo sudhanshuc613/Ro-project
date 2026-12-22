@@ -19,9 +19,18 @@ export default async function AdminProductsPage() {
     },
   });
 
-  /* Kitne product par abhi rating lagi hai — button isi se decide hota hai. */
+  /* Kitne product par abhi bina-proof dawa laga hai — button isi se decide hota hai.
+     🔴 22 Dec: pehle sirf rating ginti thi. Ab "N+ sold" ka number aur GST ka
+     dawa bhi isi me shaamil hai, kyunki Ads ke liye teeno ek hi kism ki galti hai. */
   const ratedCount = await prisma.product.count({
-    where: { deletedAt: null, ratingCount: { gt: 0 } },
+    where: {
+      deletedAt: null,
+      OR: [
+        { ratingCount: { gt: 0 } },
+        { soldCount: { gt: 0 } },
+        { taxRate: { gt: 0 } },
+      ],
+    },
   });
 
   return (
@@ -41,7 +50,9 @@ export default async function AdminProductsPage() {
 
       {/* 🔴 21 Dec — bina proof wali product rating hatane ka ek-click button.
           4 product par database me 4,173 "review" padi thi jo kabhi kisi
-          customer ne likhi hi nahi thi. Google Ads policy ka maamla hai. */}
+          customer ne likhi hi nahi thi. Google Ads policy ka maamla hai.
+          🔴 22 Dec — ab yahi button "N+ sold" ka banaya hua number aur bina
+          registration wala GST dawa bhi saaf karta hai. */}
       <ClearRatingsButton withRatings={ratedCount} />
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5">

@@ -200,7 +200,13 @@ export default async function ProductPage({ params }: Props) {
                   )}
                 </div>
                 <p className="mt-1.5 text-sm text-muted">
-                  Inclusive of all taxes ({Number(product.taxRate)}% GST)
+                  {/* 🔴 22 Dec — pehle yahan hamesha "(18% GST)" chhapta tha jabki
+                      business GST-registered hai hi nahi aur site par kahin GSTIN
+                      nahi hai. Ye Google Ads ki nazar me galat tax ka dawa hai.
+                      Ab GST ka zikr sirf tab hoga jab taxRate sach me > 0 ho. */}
+                  {Number(product.taxRate) > 0
+                    ? `Inclusive of all taxes (${Number(product.taxRate)}% GST)`
+                    : 'Yahi final price hai — upar se koi tax ya chhupa hua charge nahi.'}
                   {discountPct > 0 && <span className="ml-1 font-semibold text-cta-green">· You save {formatINR(mrp - price)}</span>}
                 </p>
 
